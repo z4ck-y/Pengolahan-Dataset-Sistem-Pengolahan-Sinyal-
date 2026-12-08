@@ -1,0 +1,11 @@
+PAGE 1
+The dataset has 99 rows, corresponding to 99 odor samples, their labels are shown in label.xlsx
+The dataset has 450 columns, corresponding to the responses of 30 odor sensors under 15
+heating voltages (2.6V-5.4V).
+Taking the first row as an example, the first to 15th elements correspond to the response values
+of sensor No.1 at heating voltage range from 2.6 V to 5.4 V in 0.2 V increments; The 16th to 30th
+elements correspond to the response values of sensor No.2 at heating voltage range from 2.6 V
+to 5.4 V in 0.2 V increments; And so on.
+This dataset is supplied by School of Microelectronics and Communication Engineering,
+Chongqing University and Chongqing Key Laboratory of Bio-perception Intelligent Information
+Processing.

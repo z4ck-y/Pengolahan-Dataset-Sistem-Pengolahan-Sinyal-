@@ -1,0 +1,26 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rust
+src/rust/target/
+target/
+
+# Dataset besar
+data/
+*.npz
+*.zip
+*.7z
+
+# Kredensial
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# File sementara
+.DS_Store
+Thumbs.db

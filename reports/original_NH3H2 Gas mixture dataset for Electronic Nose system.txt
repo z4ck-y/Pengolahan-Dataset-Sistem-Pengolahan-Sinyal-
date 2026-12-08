@@ -1,0 +1,58 @@
+PAGE 1
+Abstract 
+The dataset contains measurements from an electronic nose (E-nose) sensor array designed to 
+detect gas mixtures of Ammonia (NH₃, Gas A) and Hydrogen (H₂, Gas B). 
+• 
+The dataset has over 52,000 samples. 
+• 
+Each sample includes 10 sensor features (feature 1 → feature 10), representing 
+normalized responses of different gas sensors in the array. 
+• 
+Alongside the sensor responses, the dataset provides the true concentrations of Gas A 
+(NH₃) and Gas B (H₂), expressed as continuous values. 
+• 
+A Label column is included, encoding categorical classes that represent different gas 
+mixture conditions. 
+This dataset can be applied to classification tasks (identifying which gas or mixture is present) 
+and regression tasks (estimating the concentrations of NH₃ and H₂). It is suitable for research on 
+machine learning for chemical sensing, gas mixture quantification, and sensor behavior analysis. 
+Instructions: 
+Tutorial (Word-Only Guide) 
+1. Understand the dataset structure 
+o The first ten columns represent sensor signals. 
+o Two columns (Gas A, Gas B) show the real concentrations of NH₃ and H₂. 
+o The Label column is a categorical identifier for mixture types. 
+2. Decide on the learning task 
+o If your goal is to predict actual concentrations, treat it as a regression problem. 
+o If your goal is to recognize mixture categories, treat it as a classification 
+problem. 
+3. Prepare the data 
+o Use the ten sensor features as the input variables. 
+o Select either the gas concentrations (for regression) or the label column (for 
+classification) as the output variable. 
+o Divide the dataset into a training set and a testing set. 
+4. Choose a learning model 
+o For regression, common models are linear regression, random forest, or deep 
+learning (e.g., LSTM, CNN). 
+o For classification, you may use logistic regression, support vector machines, 
+random forest, or neural networks. 
+5. Train the model 
+o Feed the training data into the chosen algorithm. 
+o Adjust hyperparameters to improve accuracy. 
+o Ensure the model learns to map sensor responses to the desired outputs. 
+6. Evaluate the model 
+o For regression, check metrics such as mean squared error or R² score. 
+o For classification, check accuracy, precision, recall, or F1 score. 
+
+PAGE 2
+o Compare the results between training and testing sets to avoid overfitting. 
+7. Analyze sensor behavior 
+o Study how each sensor responds to different gases or mixtures. 
+o Plot average sensor responses for each class to see which sensors are most 
+sensitive to NH₃ or H₂. 
+8. Applications 
+o Predict unknown gas concentrations. 
+o Identify gas mixture classes in real-time. 
+o Explore feature importance to understand which sensors contribute most to 
+detection. 
+ 

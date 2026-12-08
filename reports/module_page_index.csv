@@ -1,0 +1,208 @@
+module,pdf_page,printed_page,heading
+1,1,1,INSTITUT TEKNOLOGI SEPULUH NOPEMBER
+1,2,2,Capaian pembelajaran
+1,3,3,"Peta materi: tiga operasi, tiga pertanyaan"
+1,4,4,Cara menggunakan materi ini
+1,5,5,Basis studi kasus dan batas sumber
+1,6,6,"Notasi, indeks, dan satuan"
+1,7,7,"Sinyal kontinu, diskrit, dan digital"
+1,8,8,Dari sinusoid analog ke sinusoid diskrit
+1,9,9,Melihat proses sampling
+1,10,10,Impuls satuan sebagai unsur pembentuk sinyal
+1,11,11,"Mean, RMS, energi, dan daya rata-rata"
+1,12,12,Sinyal sensor tidak selalu periodik
+1,13,13,Sampling dan aliasing
+1,14,14,Syarat sebelum mengoperasikan dua sinyal
+1,15,15,01
+1,16,16,Kombinasi linear: operasi pada indeks yang sama
+1,17,17,Penjumlahan sinusoid: penurunan fase relatif
+1,18,18,Amplitudo berbeda: bentuk fasor
+1,19,19,Dampak fase terhadap hasil penjumlahan
+1,20,20,Frekuensi berdekatan: fenomena beating
+1,21,21,Beating bukan penambahan garis spektral 2 Hz
+1,22,22,Energi penjumlahan: ada suku silang
+1,23,23,Rata-rata multikanal dan noise
+1,24,24,Batas keuntungan penggabungan sensor
+1,25,25,Diagram penjumlahan berbobot
+1,26,26,Pengurangan offset dan referensi
+1,27,27,Pengukuran diferensial dan common-mode
+1,28,28,Selisih temporal adalah filter
+1,29,29,Ketidakpastian setelah pengurangan
+1,30,30,Ketidakselarasan waktu menghasilkan residual
+1,31,31,D1: pasangan kanal yang sangat berkorelasi
+1,32,32,Normalisasi untuk membandingkan bentuk
+1,33,33,D1: menafsirkan angka korelasi secara hati-hati
+1,34,34,D1: hasil penjumlahan dan pengurangan
+1,35,35,"Perkalian pointwise: satu indeks, dua nilai"
+1,36,36,Perkalian sinusoid: asal frekuensi jumlah dan selisih
+1,37,37,Perkalian pada domain waktu
+1,38,38,Menguji hasil perkalian dengan DFT
+1,39,39,Gating: memilih bagian sinyal dengan mask
+1,40,40,"Windowing adalah perkalian, bukan smoothing konvolusi"
+1,41,41,"Pergeseran, pembalikan, dan penskalaan waktu"
+1,42,42,Python: operasi dasar yang aman
+1,43,43,Rust: operasi pointwise dengan iterator
+1,44,44,Latihan 1: prediksi sebelum menjalankan program
+1,45,45,02
+1,46,46,Dua syarat sistem LTI
+1,47,47,Penurunan konvolusi: dekomposisi input
+1,48,48,Penurunan konvolusi: gunakan kedua sifat LTI
+1,49,49,Konvolusi kontinu dan diskrit
+1,50,50,Batas indeks untuk sinyal berdurasi hingga
+1,51,51,Contoh konvolusi: tentukan struktur lebih dulu
+1,52,52,Contoh konvolusi: seluruh langkah perhitungan
+1,53,53,Algoritma flip–shift–multiply–sum
+1,54,54,Bentuk keluaran konvolusi diskrit
+1,55,55,Sifat komutatif: buktikan dengan pergantian indeks
+1,56,56,Sifat asosiatif dan sistem berantai
+1,57,57,Sifat distributif dan cabang paralel
+1,58,58,"Impuls, delay, dan DC gain"
+1,59,59,Konvolusi sebagai perkalian matriks Toeplitz
+1,60,60,"Mode full, same, dan valid"
+1,61,61,Kondisi awal dan ekstensi batas
+1,62,62,Moving average: penurunan dari definisi FIR
+1,63,63,Menurunkan respons frekuensi moving average
+1,64,64,Respons frekuensi moving average
+1,65,65,Delay kelompok: harga yang dibayar untuk smoothing
+1,66,66,Penurunan pengurangan noise putih
+1,67,67,Noise berkorelasi: bentuk yang lebih umum
+1,68,68,Uji sintetis: referensi benar tersedia
+1,69,69,Bias–variance trade-off terlihat pada RMSE
+1,70,70,Kausal versus centered: jangan menyamakan waktu keluaran
+1,71,71,Efek tepi dapat menyerupai perubahan fisik
+1,72,72,Algoritma running sum: dari O(M) ke O(1)
+1,73,73,Python: konvolusi langsung dari definisi
+1,74,74,Python: mode konvolusi dan filtering kausal
+1,75,75,Rust: konvolusi langsung
+1,76,76,Rust: pembaruan moving average streaming
+1,77,77,FIR tapped-delay line
+1,78,78,Konvolusi cepat: gagasan FFT
+1,79,79,Overlap-add: memproses sinyal panjang per blok
+1,80,80,D1: membandingkan panjang moving average
+1,81,81,D1: trade-off kuantitatif filtering
+1,82,82,Mengapa tidak melaporkan SNR dari data ini?
+1,83,83,Latihan 2: konvolusi dan makna delay
+1,84,84,03
+1,85,85,Mengapa mengubah representasi sinyal?
+1,86,86,Euler: menggabungkan cosinus dan sinus
+1,87,87,Ortogonalitas basis DFT: penurunan
+1,88,88,Menurunkan koefisien DFT
+1,89,89,Inverse DFT: bukti rekonstruksi
+1,90,90,Matriks DFT empat titik
+1,91,91,Contoh DFT empat titik: seluruh hasil
+1,92,92,Basis cosinus pada beberapa indeks frekuensi
+1,93,93,Simetri konjugat untuk input real
+1,94,94,Sumbu frekuensi: k bukan satuan Hz
+1,95,95,Resolusi-bin dan panjang rekaman
+1,96,96,"Magnitudo, fase, dan penundaan"
+1,97,97,Contoh dua nada dan komponen DC
+1,98,98,DFT harus mengembalikan amplitudo yang benar
+1,99,99,Normalisasi amplitudo satu sisi
+1,100,100,Parseval: penurunan hubungan energi
+1,101,101,Linearitas dan pergeseran DFT
+1,102,102,Teorema konvolusi DFT: penurunan
+1,103,103,Dualitas perkalian: kembali ke modulasi dan windowing
+1,104,104,Konvolusi sirkular dapat melipat ekor
+1,105,105,Zero padding untuk konvolusi linear
+1,106,106,Leakage: saat frekuensi tidak tepat pada bin
+1,107,107,Hann mengurangi sidelobe dengan mainlobe lebih lebar
+1,108,108,Coherent gain: koreksi skala setelah windowing
+1,109,109,"Zero padding merapatkan grid, bukan menambah informasi"
+1,110,110,Detrend: mengubah pertanyaan pengukuran
+1,111,111,Amplitudo versus PSD: dua normalisasi berbeda
+1,112,112,Welch sebagai pengayaan: rata-rata periodogram
+1,113,113,Python: DFT langsung untuk melihat setiap operasi
+1,114,114,Python: rFFT dengan skala ganjil/genap yang benar
+1,115,115,Rust: DFT langsung dengan pasangan real–imajiner
+1,116,116,RustFFT: implementasi efisien dan normalisasi inverse
+1,117,117,Menurunkan FFT radix-2
+1,118,118,Kompleksitas DFT versus FFT
+1,119,119,Benchmark yang benar-benar dijalankan
+1,120,120,Uji numerik: hasil yang terverifikasi
+1,121,121,Pipeline DFT yang dapat diaudit
+1,122,122,Latihan 3: membaca bin dan skala
+1,123,123,04
+1,124,124,Delapan kelompok dalam arsip: fungsi pedagogisnya
+1,125,125,D1: audit sebelum memilih algoritma
+1,126,126,D1: peta kondisi dan satu nilai yang perlu diverifikasi
+1,127,127,D1: seluruh sepuluh kanal dalam satu kondisi
+1,128,128,D1: menghubungkan operasi dengan pertanyaan analisis
+1,129,129,D1: spektrum urutan sebelum dan setelah filtering
+1,130,130,D1: kesalahan menyambung dua kondisi
+1,131,131,D1: pemeriksaan pada seluruh kelompok dan kanal
+1,132,132,D1: kesimpulan yang didukung data
+1,133,133,D2: struktur dataset daging
+1,134,134,D2: sumbu waktu dapat diuji langsung
+1,135,135,D2: penjumlahan dan selisih relatif
+1,136,136,D2: smoothing mempertahankan tren tetapi mengubah detail
+1,137,137,D2: perbandingan filter secara kuantitatif
+1,138,138,D2: detrend bukan prosedur netral
+1,139,139,D2: perubahan PSD pada interior yang sama
+1,140,140,D2: menghitung perubahan daya pita
+1,141,141,D2: apakah efek filtering muncul di semua lembar?
+1,142,142,D3: struktur CSV optik dan gas harus dibaca dahulu
+1,143,143,D3: timestamp apple MQ135 sangat tidak seragam
+1,144,144,D3: enam komponen optik bukan enam titik waktu
+1,145,145,"Tiga dataset, tiga keputusan analisis"
+1,146,146,Diagram integrasi: dari file sampai kesimpulan
+1,147,147,Batas inferensi dan ketertelusuran
+1,148,148,05
+1,149,149,Praktikum 1: kombinasi sinyal
+1,150,150,Praktikum 2: konvolusi dan filtering
+1,151,151,Praktikum 3: DFT yang dapat dipertanggungjawabkan
+1,152,152,Status pengujian: sudah dan belum dijalankan
+1,153,153,Kontrak pengujian lintas bahasa
+1,154,154,Rubrik penilaian praktikum
+1,155,155,Ringkasan persamaan yang saling terhubung
+1,156,156,Delapan kesalahan yang harus dapat dideteksi
+1,157,157,Rujukan teori dan implementasi
+1,158,158,Sumber data dan acuan desain
+1,159,159,Panduan menjalankan ulang
+1,160,160,Tiga pertanyaan sebelum menerima hasil SPS
+2,1,front matter,DEPARTEMEN TEKNIK INSTRUMENTASI • INSTITUT TEKNOLOGI SEPULUH NOPEMBER
+2,2,front matter,Kata Pengantar
+2,3,front matter,Panduan Penggunaan Modul
+2,4,front matter,Bab 0. Panduan Penggunaan Modul
+2,5,front matter,Daftar Isi
+2,6,front matter,DAFTAR ISI
+2,7,front matter,Daftar Gambar
+2,8,front matter,DAFTAR GAMBAR
+2,9,front matter,Daftar Tabel
+2,10,front matter,Daftar Kode
+2,11,1,1
+2,12,2,Bab 1. E-Nose sebagai Sistem Pengolahan Sinyal
+2,13,3,1.4. HASIL ANALISIS AWAL: GANGGUAN APA SAJA YANG ADA?
+2,14,4,Bab 1. E-Nose sebagai Sistem Pengolahan Sinyal
+2,15,5,1.5. FORMAT CSV TERPADU
+2,16,6,2
+2,17,7,2.2. KERNEL PENGHALUS DAN SPEKTRUMNYA
+2,18,8,"Bab 2. Konvolusi Lanjut: Kernel, Turunan, dan Model Sensor"
+2,19,9,2.5. KORELASI SILANG SEBAGAI MATCHED FILTER
+2,20,10,"Bab 2. Konvolusi Lanjut: Kernel, Turunan, dan Model Sensor"
+2,21,11,3
+2,22,12,"Bab 3. DFT Lanjut: FFT, Jendela, PSD, dan STFT"
+2,23,13,"3.3. ZERO PADDING, KEBOCORAN, DAN JENDELA"
+2,24,14,"Bab 3. DFT Lanjut: FFT, Jendela, PSD, dan STFT"
+2,25,15,3.6. KOEFISIEN DFT SEBAGAI FITUR
+2,26,16,4
+2,27,17,4.3. IIR BUTTERWORTH DENGAN TRANSFORMASI BILINEAR
+2,28,18,Bab 4. Filter Digital Lanjut: Perancangan dan Perangkat Lunak Filter
+2,29,19,4.6. FILTER NON-LINEAR UNTUK GANGGUAN IMPULSIF
+2,30,20,Bab 4. Filter Digital Lanjut: Perancangan dan Perangkat Lunak Filter
+2,31,21,4.8. PANDUAN MEMILIH FILTER
+2,32,22,5
+2,33,23,5.3. HASIL KLASIFIKASI DAN REGRESI
+2,34,24,Bab 5. Dari Sinyal ke Keputusan
+2,35,25,5.4. DRIFT ANTAR-BATCH DAN KOEFISIEN SILHOUETTE
+2,36,26,6
+2,37,27,6.2. MENJEMBATANI RUST KE PYTHON DENGAN PYO3
+2,38,28,Bab 6. Arsitektur Perangkat Lunak: Backend Python & Rust dengan GUI Qt
+2,39,29,6.4. KESETARAAN NUMERIK DAN PENGUJIAN
+2,40,30,Bab 6. Arsitektur Perangkat Lunak: Backend Python & Rust dengan GUI Qt
+2,41,31,6.6. MENJALANKAN PERANGKAT LUNAK
+2,42,32,7
+2,43,33,7.3. DAFTAR PERIKSA SEBELUM MENYERAHKAN
+2,44,34,A
+2,45,35,B
+2,46,36,Daftar Pustaka
+2,47,37,DAFTAR PUSTAKA

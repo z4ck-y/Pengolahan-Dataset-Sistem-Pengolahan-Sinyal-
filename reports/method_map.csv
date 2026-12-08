@@ -1,0 +1,36 @@
+method,equation,purpose,dataset,parameters,output,source,status
+Mean RMS energy,"mean=sum(x)/N; RMS=sqrt(sum(x²)/N); E=sum(x²)",descriptive statistics,all,per channel,descriptive_stats.csv,M1 p11,implemented
+Alignment and sampling,"fs=1/Ts",prevent incorrect axes,all,strict uniform positive steps,inventory and audit,M1 p6-14; M2 ch1 p2-4,implemented
+Linear combination,"y=ax+bz",compare response shape,NH3 and synchronized records,0.7 and 0.3 on z-scores,combined NPZ,M1 p16-34,implemented
+Differential and covariance,"Var(x-z)=Var(x)+Var(z)-2Cov(x,z)",compare shapes,aligned pairs,z-score,pair difference,M1 p22-34,partially implemented
+Pointwise product,y=xz,nonlinear combination,aligned pairs,z-score,combined NPZ,M1 p35-38,implemented
+Gating windowing and shifting,"y=xg; y=xw; y[n]=x[n-1]",select and shift,aligned pairs,half gate Hann one index delay,combined NPZ,M1 p39-41,implemented
+Baseline relative response,"(x-x0)/x0",numerical anchor,all,first up to 10 samples not verified clean air,preprocessed NPZ,M1 p26 and 32; M2 Eq1.2 p2,implemented descriptive
+LTI convolution,"y[n]=sum(h[k]x[n-k])",smooth and test,regular records,M=5/9/15,convolved NPZ,M1 p46-79; M2 Eq2.1 p6-7,implemented
+FFT convolution,"IFFT(FFT(x)FFT(h))",fast convolution,regular records,L=N+M-1,fft_full,M1 p78-79 and 102-105; M2 p10,implemented
+Moving average,h=1/M,smoothing,regular records,M=5/9/15,MA and kernel,M1 p62-76; M2 Eq2.2 p7,implemented
+Gaussian,h=exp(-k²/(2sigma²)),smoothing,beef,candidate sigma 10,not in executed baseline,M2 p7-8,not implemented on data
+Savitzky Golay,"h=reverse(pinv(A)[d])*d!/Ts^d",smooth and differentiate,regular records and polymer,M=5/9/15 p=2,filtered and derivative,M2 Eq2.3-2.4 p8,implemented
+Cross correlation,"r[l]=sum(x[n+l]y[n])",pattern similarity,polymer,80 point template global norm,correlation CSV,M2 p9,implemented descriptive
+First order sensor model,"tau dy/dt+y=c",dynamic compensation,explosives,tau requires verified experiment,not performed,M2 Eq2.5 p9-10,not implemented
+DFT and IDFT,"X[k]=sum(x[n] exp(-j2pi kn/N)); x[n]=sum(X[k] exp(j2pi kn/N))/N",spectral representation,regular axes,N,complex spectrum and synthetic tests,M1 p85-105 and 113-115; M2 Eq3.1 p11,implemented
+FFT radix2,"E+WO; E-WO",efficient DFT,synthetic verification,powers of 2,test results,M1 p117-120; M2 Eq3.3-3.4 p11-12,implemented tests
+Goertzel,"s[n]=x[n]+2cos(w)s[n-1]-s[n-2]",single bin,synthetic verification,k=5,test results,M2 Eq3.5 p12-13,implemented tests
+Windows,"Hann; Hamming; Blackman; boxcar",leakage comparison,regular axes,periodic windows coherent gain,amplitude arrays,M1 p106-109; M2 Eq3.6-3.8 p13,implemented
+Zero padding,FFT length greater than N,grid density not resolution,synthetic and convolution,N+M-1 for convolution,FFT convolution,M1 p105 and109; M2 p13,partial
+Periodogram,"|DFT(xw)|²/(fs sum(w²))",PSD,regular axes,scipy scaling,periodogram,M1 p111; M2 Eq3.9 p13,implemented
+Welch,average windowed periodograms,variance reduction,regular axes,128 or shorter,PSD arrays,M1 p112; M2 p13-14,implemented
+STFT,"S[m,k]=sum(w[n]x[n+mR] exp(-j2pi kn/L))",local spectrum,regular axes,128 or shorter 87.5% overlap,first valid channel STFT,M2 Eq3.10 p14,implemented
+Parseval,"sum(|x|²)=sum(|X|²)/N",energy verification,regular axes and synthetic,absolute residual,manifest and tests,M1 p100 and120,implemented
+FIR window design,"h=2fc sinc(2fc(n-M/2))*w",LP HP BP BS,synthetic plus regular records,order6 data; order40 tests,coefficients and response,M2 Eq4.2 p16-17,implemented LP data all four synthetic
+IIR Butterworth,"|H|²=1/(1+(Omega/Omegac)^(2N))",candidate comparison,regular axes,order4 normalized cutoff,causal and zero phase arrays,M2 Eq4.3-4.5 p17,implemented via scipy
+Difference equation,"y[n]=(sum(bx)-sum(ay))/a0",causal filter,synthetic,zero initial condition,test result,M2 Eq4.1 p16 and Eq4.6-4.8 p18,implemented tests
+Phase group delay,"-d arg(H)/d omega",filter delay,regular axes,FIR IIR,response arrays,M1 p65; M2 p18-19,implemented candidate
+Median and Hampel,"median; |x-med|>k*1.4826*MAD",impulsive artefact,calibration,median 5; candidate flag 6 MAD,cleaned mask and median alternative,M2 p19,partial Hampel flags only
+Drift correction,"highpass; reference gas",batch effects,calibration,not established,no corrected drift claim,M2 p20 and24-25; P6,not implemented
+Feature extraction,"peak mean RMS AUC slope tail DFT",summarize records,all,axis-aware,features CSV,M2 p15 and22,implemented subset
+PCA,"Z=standardized X; scores=ZV",descriptive separation,compatible recordings,median impute and scaler,2D 3D loadings explained variance,M2 p22-25,implemented
+Silhouette,"(b-a)/max(a,b)",cluster separation,calibration and labeled datasets,PC scores,metrics and batch silhouette,M2 p24-25,implemented descriptive
+KNN LDA Ridge,"k=5; ridge min ||Y-XB||²+alpha||B||²",prediction,beef pork NH3 staircase calibration fruit,fold-local imputer scaler; alpha=1,metrics and predictions,M2 p22-25 and32,implemented where valid
+Validation,known answer then real data,algorithm correctness,synthetic and grouped records,1e-9 tolerance,python tests,M1 p149-154; M2 p29 and33,Python executed Rust unavailable
+Benchmark,median time and numerical error,cross-language,synthetic,3 repetitions,benchmark script,M1 p119-120; M2 p29-31,Rust not run

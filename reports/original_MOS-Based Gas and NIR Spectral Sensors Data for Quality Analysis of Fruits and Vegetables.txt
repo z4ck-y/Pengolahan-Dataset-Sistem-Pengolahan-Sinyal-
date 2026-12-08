@@ -1,0 +1,48 @@
+PAGE 1
+MOS-Based Gas and NIR Spectral Sensors Data for Quality Analysis of 
+Fruits and Vegetables 
+Documentation 
+1. Hardware Configuration 
+The data collection system integrates three Metal Oxide Semiconductor (MOS) gas sensors and one 
+NIR spectrometer: 
+• 
+MQ-4: Calibrated for Methane (CH4) detection caused by fermentation/decay. 
+• 
+MQ-135: Calibrated for Ammonia (NH3) and Carbon Dioxide (CO2) variations. 
+• 
+TGS-2602: High sensitivity to VOCs and fermentation odors. 
+• 
+AS7263: Optical sensor measuring spectral reflectance at 860nm to detect internal tissue 
+breakdown. 
+2. Signal Processing and Conversion 
+The gas sensor readings were converted from analog readings to digital readings using ADS1015, and 
+the output voltage (Vout) to concentration in PPM using the sensor datasheet's sensitivity 
+characteristics. 
+System Constants: 
+• 
+Supply Voltage (Vc): 5.0V 
+• 
+Load Resistance (RL): 1000Ω  
+• 
+Base Resistance (R0): 10000Ω  
+(Assumed constant for clean air calibration for all three gas sensors). 
+Conversion Formula: 
+For all three gas sensors (MQ4, MQ135, TGS2602), the Sensor Resistance (Rs) and final PPM were 
+calculated using the following logarithmic relation derived from the sensitivity curves: 
+1. Calculate Sensor Resistance (Rs): 
+𝑅𝑠= (𝑉𝑐−𝑉𝑜𝑢𝑡) × 𝑅𝐿
+𝑉𝑜𝑢𝑡
+ 
+2. Calculate Resistance Ratio: 
+𝑅𝑎𝑡𝑖𝑜= 𝑅𝑠
+𝑅𝑜
+ 
+3. Calculate PPM: 
+𝑃𝑃𝑀= 10(−0.38×𝑙𝑜𝑔10(𝑅𝑎𝑡𝑖𝑜)+1.58) 
+Note: The slope (-0.38) and intercept (1.58) are derived approximations used to linearize the log-log 
+sensitivity curves for the specific gases monitored in this study. 
+3. Dataset Classes 
+• 
+Fruits (5 Classes): Apple, Banana, Mango, Orange, Strawberry 
+• 
+Vegetables (5 Classes): Bell pepper, Carrot, Cucumber, Potato, Tomato 

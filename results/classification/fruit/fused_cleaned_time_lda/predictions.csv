@@ -1,0 +1,856 @@
+record,actual,predicted
+apple1_2025-09-29,ripe,ripe
+apple1_2025-09-30,ripe,ripe
+apple1_2025-10-02,ripe,ripe
+apple1_2025-10-03,ripe,ripe
+apple1_2025-10-04,ripe,unripe
+apple1_2025-10-07,ripe,ripe
+apple1_2025-10-08,ripe,ripe
+apple1_2025-10-09,ripe,ripe
+apple1_2025-10-10,ripe,ripe
+apple1_2025-10-11,ripe,ripe
+apple1_2025-10-12,ripe,ripe
+apple1_2025-10-13,ripe,ripe
+apple1_2025-10-14,ripe,ripe
+apple1_2025-10-15,ripe,ripe
+apple1_2025-10-16,ripe,ripe
+apple1_2025-10-17,ripe,ripe
+apple1_2025-10-19,ripe,ripe
+apple1_2025-10-20,ripe,ripe
+apple1_2025-10-21,ripe,ripe
+apple1_2025-10-22,ripe,ripe
+apple1_2025-10-23,ripe,ripe
+apple1_2025-10-24,rotten,ripe
+apple1_2025-10-25,rotten,ripe
+apple1_2025-10-26,rotten,ripe
+apple10_2025-09-29,ripe,fresh
+apple10_2025-09-30,ripe,unripe
+apple10_2025-10-02,ripe,fresh
+apple10_2025-10-04,ripe,ripe
+apple10_2025-10-07,ripe,ripe
+apple10_2025-10-08,ripe,ripe
+apple10_2025-10-09,ripe,ripe
+apple10_2025-10-10,ripe,ripe
+apple10_2025-10-11,ripe,ripe
+apple10_2025-10-12,ripe,ripe
+apple10_2025-10-13,ripe,ripe
+apple10_2025-10-14,ripe,ripe
+apple10_2025-10-15,ripe,ripe
+apple10_2025-10-16,ripe,ripe
+apple10_2025-10-17,ripe,ripe
+apple10_2025-10-19,ripe,ripe
+apple10_2025-10-20,ripe,ripe
+apple10_2025-10-21,ripe,ripe
+apple10_2025-10-22,ripe,ripe
+apple10_2025-10-23,ripe,ripe
+apple10_2025-10-24,rotten,ripe
+apple10_2025-10-25,rotten,ripe
+apple10_2025-10-26,rotten,ripe
+apple2_2025-09-29,ripe,ripe
+apple2_2025-09-30,ripe,fresh
+apple2_2025-10-02,ripe,ripe
+apple2_2025-10-04,ripe,ripe
+apple2_2025-10-07,ripe,ripe
+apple2_2025-10-08,ripe,ripe
+apple2_2025-10-09,ripe,ripe
+apple2_2025-10-10,ripe,ripe
+apple2_2025-10-11,ripe,ripe
+apple2_2025-10-12,ripe,ripe
+apple2_2025-10-13,ripe,ripe
+apple2_2025-10-14,ripe,ripe
+apple2_2025-10-15,ripe,ripe
+apple2_2025-10-16,ripe,ripe
+apple2_2025-10-17,ripe,ripe
+apple2_2025-10-19,ripe,ripe
+apple2_2025-10-20,ripe,ripe
+apple2_2025-10-21,ripe,ripe
+apple2_2025-10-22,ripe,ripe
+apple2_2025-10-23,ripe,ripe
+apple2_2025-10-24,rotten,ripe
+apple2_2025-10-25,rotten,ripe
+apple2_2025-10-26,rotten,ripe
+apple3_2025-09-29,ripe,ripe
+apple3_2025-09-30,ripe,ripe
+apple3_2025-10-02,ripe,ripe
+apple3_2025-10-04,ripe,ripe
+apple4_2025-09-29,ripe,ripe
+apple4_2025-09-30,ripe,fresh
+apple4_2025-10-02,ripe,fresh
+apple4_2025-10-04,ripe,ripe
+apple4_2025-10-07,ripe,ripe
+apple4_2025-10-08,ripe,ripe
+apple4_2025-10-09,ripe,ripe
+apple4_2025-10-10,ripe,ripe
+apple4_2025-10-11,ripe,ripe
+apple4_2025-10-12,ripe,ripe
+apple4_2025-10-13,ripe,ripe
+apple4_2025-10-14,ripe,ripe
+apple4_2025-10-15,ripe,ripe
+apple4_2025-10-16,ripe,ripe
+apple4_2025-10-17,ripe,rotten
+apple5_2025-09-29,ripe,ripe
+apple5_2025-09-30,ripe,ripe
+apple5_2025-10-02,ripe,ripe
+apple5_2025-10-04,ripe,ripe
+apple5_2025-10-07,ripe,ripe
+apple5_2025-10-08,ripe,ripe
+apple5_2025-10-09,ripe,ripe
+apple5_2025-10-10,ripe,ripe
+apple5_2025-10-11,ripe,ripe
+apple5_2025-10-12,ripe,ripe
+apple5_2025-10-13,ripe,ripe
+apple5_2025-10-14,ripe,ripe
+apple5_2025-10-15,ripe,ripe
+apple5_2025-10-16,ripe,ripe
+apple5_2025-10-17,ripe,ripe
+apple5_2025-10-19,ripe,ripe
+apple5_2025-10-20,ripe,ripe
+apple5_2025-10-21,ripe,ripe
+apple5_2025-10-22,ripe,ripe
+apple5_2025-10-23,ripe,ripe
+apple5_2025-10-24,rotten,ripe
+apple5_2025-10-25,rotten,ripe
+apple5_2025-10-26,rotten,ripe
+apple6_2025-09-29,ripe,ripe
+apple6_2025-09-30,ripe,fresh
+apple6_2025-10-02,ripe,fresh
+apple6_2025-10-04,ripe,ripe
+apple6_2025-10-07,ripe,ripe
+apple6_2025-10-08,ripe,ripe
+apple6_2025-10-09,ripe,ripe
+apple6_2025-10-10,ripe,ripe
+apple6_2025-10-11,ripe,ripe
+apple6_2025-10-12,ripe,ripe
+apple6_2025-10-13,ripe,ripe
+apple6_2025-10-14,ripe,ripe
+apple6_2025-10-15,ripe,ripe
+apple6_2025-10-16,ripe,ripe
+apple6_2025-10-17,ripe,ripe
+apple6_2025-10-19,ripe,ripe
+apple6_2025-10-20,ripe,ripe
+apple6_2025-10-21,ripe,ripe
+apple6_2025-10-22,ripe,ripe
+apple6_2025-10-23,ripe,ripe
+apple6_2025-10-24,rotten,ripe
+apple6_2025-10-25,rotten,ripe
+apple6_2025-10-26,rotten,ripe
+apple7_2025-09-29,ripe,ripe
+apple7_2025-09-30,ripe,unripe
+apple7_2025-10-02,ripe,ripe
+apple7_2025-10-04,ripe,ripe
+apple7_2025-10-07,ripe,ripe
+apple7_2025-10-08,ripe,ripe
+apple7_2025-10-09,ripe,ripe
+apple7_2025-10-10,ripe,ripe
+apple7_2025-10-11,ripe,ripe
+apple7_2025-10-12,ripe,ripe
+apple7_2025-10-13,ripe,ripe
+apple7_2025-10-14,ripe,ripe
+apple7_2025-10-15,ripe,ripe
+apple7_2025-10-16,ripe,ripe
+apple7_2025-10-17,ripe,ripe
+apple7_2025-10-19,ripe,ripe
+apple7_2025-10-20,ripe,ripe
+apple7_2025-10-21,ripe,ripe
+apple7_2025-10-22,ripe,ripe
+apple7_2025-10-23,ripe,ripe
+apple7_2025-10-24,rotten,ripe
+apple7_2025-10-25,rotten,ripe
+apple7_2025-10-26,rotten,ripe
+apple8_2025-09-29,ripe,ripe
+apple8_2025-09-30,ripe,unripe
+apple8_2025-10-02,ripe,fresh
+apple8_2025-10-04,ripe,ripe
+apple8_2025-10-07,ripe,ripe
+apple8_2025-10-08,ripe,ripe
+apple8_2025-10-09,ripe,ripe
+apple8_2025-10-10,ripe,ripe
+apple8_2025-10-11,ripe,ripe
+apple8_2025-10-12,ripe,ripe
+apple8_2025-10-13,ripe,ripe
+apple8_2025-10-14,ripe,ripe
+apple8_2025-10-15,ripe,ripe
+apple8_2025-10-16,ripe,ripe
+apple8_2025-10-17,ripe,ripe
+apple8_2025-10-19,ripe,ripe
+apple8_2025-10-20,ripe,ripe
+apple8_2025-10-21,ripe,ripe
+apple8_2025-10-22,ripe,ripe
+apple8_2025-10-23,ripe,ripe
+apple8_2025-10-24,rotten,ripe
+apple8_2025-10-25,rotten,ripe
+apple8_2025-10-26,rotten,ripe
+apple9_2025-09-30,ripe,ripe
+apple9_2025-10-02,ripe,fresh
+apple9_2025-10-04,ripe,ripe
+apple9_2025-10-07,ripe,ripe
+apple9_2025-10-08,ripe,ripe
+apple9_2025-10-09,ripe,ripe
+apple9_2025-10-10,ripe,ripe
+apple9_2025-10-11,ripe,ripe
+apple9_2025-10-12,ripe,ripe
+apple9_2025-10-13,ripe,ripe
+apple9_2025-10-14,ripe,ripe
+apple9_2025-10-15,ripe,ripe
+apple9_2025-10-16,ripe,ripe
+apple9_2025-10-17,ripe,ripe
+apple9_2025-10-19,ripe,ripe
+apple9_2025-10-20,ripe,ripe
+apple9_2025-10-21,ripe,ripe
+apple9_2025-10-22,ripe,ripe
+apple9_2025-10-23,ripe,ripe
+apple9_2025-10-24,rotten,ripe
+apple9_2025-10-25,rotten,ripe
+apple9_2025-10-26,rotten,ripe
+banana1_2025-08-06,unripe,unripe
+banana1_2025-08-07,unripe,unripe
+banana1_2025-08-08,unripe,unripe
+banana1_2025-08-10,ripe,ripe
+banana1_2025-08-11,ripe,ripe
+banana1_2025-08-12,ripe,ripe
+banana1_2025-08-13,rotten,rotten
+banana1_2025-08-14,rotten,rotten
+banana1_2025-08-15,rotten,rotten
+banana10_2025-08-06,unripe,unripe
+banana10_2025-08-07,unripe,unripe
+banana10_2025-08-08,unripe,unripe
+banana10_2025-08-09,ripe,unripe
+banana10_2025-08-10,ripe,ripe
+banana10_2025-08-11,ripe,rotten
+banana10_2025-08-12,ripe,rotten
+banana10_2025-08-13,rotten,rotten
+banana10_2025-08-14,rotten,rotten
+banana10_2025-08-15,rotten,rotten
+banana2_2025-08-06,unripe,unripe
+banana2_2025-08-07,unripe,unripe
+banana2_2025-08-08,unripe,unripe
+banana2_2025-08-09,ripe,unripe
+banana2_2025-08-10,ripe,ripe
+banana2_2025-08-11,ripe,ripe
+banana2_2025-08-12,ripe,ripe
+banana2_2025-08-13,rotten,rotten
+banana2_2025-08-15,rotten,rotten
+banana3_2025-08-06,unripe,unripe
+banana3_2025-08-07,unripe,unripe
+banana3_2025-08-08,unripe,unripe
+banana3_2025-08-09,ripe,ripe
+banana3_2025-08-10,ripe,ripe
+banana3_2025-08-11,ripe,ripe
+banana3_2025-08-12,ripe,unripe
+banana3_2025-08-13,rotten,unripe
+banana3_2025-08-14,rotten,rotten
+banana3_2025-08-15,rotten,rotten
+banana4_2025-08-06,unripe,unripe
+banana4_2025-08-07,unripe,unripe
+banana4_2025-08-08,unripe,unripe
+banana4_2025-08-09,ripe,unripe
+banana4_2025-08-10,ripe,ripe
+banana4_2025-08-11,ripe,ripe
+banana4_2025-08-12,ripe,ripe
+banana4_2025-08-13,rotten,rotten
+banana4_2025-08-14,rotten,rotten
+banana4_2025-08-15,rotten,rotten
+banana5_2025-08-06,unripe,unripe
+banana5_2025-08-07,unripe,unripe
+banana5_2025-08-08,unripe,unripe
+banana5_2025-08-09,ripe,unripe
+banana5_2025-08-10,ripe,ripe
+banana5_2025-08-11,ripe,ripe
+banana5_2025-08-12,ripe,unripe
+banana5_2025-08-13,rotten,rotten
+banana5_2025-08-14,rotten,rotten
+banana5_2025-08-15,rotten,rotten
+banana6_2025-08-06,unripe,unripe
+banana6_2025-08-07,unripe,unripe
+banana6_2025-08-08,unripe,unripe
+banana6_2025-08-09,ripe,ripe
+banana6_2025-08-10,ripe,ripe
+banana6_2025-08-11,ripe,ripe
+banana6_2025-08-12,ripe,ripe
+banana6_2025-08-13,rotten,rotten
+banana6_2025-08-14,rotten,rotten
+banana6_2025-08-15,rotten,rotten
+banana7_2025-08-06,unripe,unripe
+banana7_2025-08-07,unripe,unripe
+banana7_2025-08-08,unripe,unripe
+banana7_2025-08-09,ripe,unripe
+banana7_2025-08-10,ripe,ripe
+banana7_2025-08-11,ripe,ripe
+banana7_2025-08-12,ripe,ripe
+banana7_2025-08-13,rotten,rotten
+banana7_2025-08-14,rotten,rotten
+banana7_2025-08-15,rotten,rotten
+banana8_2025-08-06,unripe,unripe
+banana8_2025-08-07,unripe,unripe
+banana8_2025-08-08,unripe,unripe
+banana8_2025-08-09,ripe,ripe
+banana8_2025-08-10,ripe,ripe
+banana8_2025-08-11,ripe,ripe
+banana8_2025-08-12,ripe,rotten
+banana8_2025-08-13,rotten,rotten
+banana8_2025-08-14,rotten,rotten
+banana8_2025-08-15,rotten,rotten
+banana9_2025-08-06,unripe,unripe
+banana9_2025-08-08,unripe,ripe
+banana9_2025-08-09,ripe,ripe
+banana9_2025-08-10,ripe,ripe
+banana9_2025-08-11,ripe,rotten
+banana9_2025-08-12,ripe,rotten
+banana9_2025-08-13,rotten,rotten
+banana9_2025-08-14,rotten,rotten
+banana9_2025-08-15,rotten,rotten
+bellpepper1_2025-10-18,fresh,ripe
+bellpepper1_2025-10-19,fresh,ripe
+bellpepper1_2025-10-20,fresh,ripe
+bellpepper1_2025-10-21,fresh,ripe
+bellpepper1_2025-10-22,fresh,ripe
+bellpepper1_2025-10-23,fresh,ripe
+bellpepper1_2025-10-24,fresh,ripe
+bellpepper1_2025-10-25,fresh,ripe
+bellpepper1_2025-10-26,fresh,ripe
+bellpepper1_2025-10-27,intermediate fresh,ripe
+bellpepper1_2025-10-28,intermediate fresh,ripe
+bellpepper1_2025-10-29,intermediate fresh,ripe
+bellpepper1_2025-10-30,intermediate fresh,ripe
+bellpepper1_2025-10-31,intermediate fresh,intermediate fresh
+bellpepper1_2025-11-01,intermediate fresh,intermediate fresh
+bellpepper1_2025-11-02,intermediate fresh,fresh
+bellpepper1_2025-11-03,intermediate fresh,intermediate fresh
+bellpepper1_2025-11-04,intermediate fresh,fresh
+bellpepper1_2025-11-05,intermediate fresh,fresh
+bellpepper1_2025-11-06,rotten,intermediate fresh
+bellpepper1_2025-11-07,rotten,fresh
+bellpepper1_2025-11-08,rotten,fresh
+bellpepper2_2025-10-18,fresh,unripe
+bellpepper2_2025-10-19,fresh,unripe
+bellpepper2_2025-10-20,fresh,intermediate fresh
+bellpepper2_2025-10-21,fresh,intermediate fresh
+bellpepper2_2025-10-22,fresh,intermediate fresh
+bellpepper2_2025-10-23,fresh,intermediate fresh
+bellpepper2_2025-10-24,fresh,unripe
+bellpepper2_2025-10-25,fresh,unripe
+bellpepper2_2025-10-26,fresh,unripe
+bellpepper2_2025-10-27,intermediate fresh,unripe
+bellpepper2_2025-10-28,intermediate fresh,intermediate fresh
+bellpepper2_2025-10-29,intermediate fresh,unripe
+bellpepper2_2025-10-30,intermediate fresh,intermediate fresh
+bellpepper2_2025-10-31,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-01,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-02,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-03,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-04,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-05,intermediate fresh,intermediate fresh
+bellpepper2_2025-11-06,rotten,intermediate fresh
+bellpepper2_2025-11-07,rotten,intermediate fresh
+bellpepper2_2025-11-08,rotten,intermediate fresh
+carrot1_2025-10-08,fresh,intermediate fresh
+carrot1_2025-10-09,fresh,ripe
+carrot1_2025-10-10,intermediate fresh,fresh
+carrot1_2025-10-11,intermediate fresh,fresh
+carrot1_2025-10-12,intermediate fresh,intermediate fresh
+carrot1_2025-10-13,intermediate fresh,intermediate fresh
+carrot1_2025-10-14,rotten,rotten
+carrot1_2025-10-15,rotten,rotten
+carrot1_2025-10-16,rotten,rotten
+carrot10_2025-10-08,fresh,fresh
+carrot10_2025-10-09,fresh,intermediate fresh
+carrot10_2025-10-10,intermediate fresh,unripe
+carrot10_2025-10-11,intermediate fresh,intermediate fresh
+carrot10_2025-10-12,intermediate fresh,intermediate fresh
+carrot10_2025-10-13,intermediate fresh,rotten
+carrot10_2025-10-14,rotten,rotten
+carrot10_2025-10-15,rotten,rotten
+carrot10_2025-10-16,rotten,rotten
+carrot2_2025-10-08,fresh,intermediate fresh
+carrot2_2025-10-09,fresh,unripe
+carrot2_2025-10-10,intermediate fresh,unripe
+carrot2_2025-10-11,intermediate fresh,unripe
+carrot2_2025-10-12,intermediate fresh,rotten
+carrot2_2025-10-13,intermediate fresh,rotten
+carrot2_2025-10-14,rotten,rotten
+carrot2_2025-10-15,rotten,rotten
+carrot2_2025-10-16,rotten,rotten
+carrot3_2025-10-08,fresh,unripe
+carrot3_2025-10-09,fresh,unripe
+carrot3_2025-10-10,intermediate fresh,unripe
+carrot3_2025-10-11,intermediate fresh,intermediate fresh
+carrot3_2025-10-12,intermediate fresh,intermediate fresh
+carrot3_2025-10-13,intermediate fresh,unripe
+carrot3_2025-10-14,rotten,rotten
+carrot3_2025-10-15,rotten,rotten
+carrot3_2025-10-16,rotten,rotten
+carrot4_2025-10-08,fresh,fresh
+carrot4_2025-10-09,fresh,fresh
+carrot4_2025-10-10,intermediate fresh,intermediate fresh
+carrot4_2025-10-11,intermediate fresh,ripe
+carrot4_2025-10-12,intermediate fresh,intermediate fresh
+carrot4_2025-10-13,intermediate fresh,rotten
+carrot4_2025-10-14,rotten,rotten
+carrot4_2025-10-15,rotten,rotten
+carrot4_2025-10-16,rotten,rotten
+carrot5_2025-10-08,fresh,fresh
+carrot5_2025-10-09,fresh,unripe
+carrot5_2025-10-10,intermediate fresh,intermediate fresh
+carrot5_2025-10-11,intermediate fresh,unripe
+carrot5_2025-10-12,intermediate fresh,intermediate fresh
+carrot5_2025-10-13,intermediate fresh,unripe
+carrot5_2025-10-14,rotten,rotten
+carrot5_2025-10-15,rotten,rotten
+carrot5_2025-10-16,rotten,rotten
+carrot6_2025-10-08,fresh,fresh
+carrot6_2025-10-09,fresh,fresh
+carrot6_2025-10-10,intermediate fresh,fresh
+carrot6_2025-10-11,intermediate fresh,intermediate fresh
+carrot6_2025-10-12,intermediate fresh,intermediate fresh
+carrot6_2025-10-13,intermediate fresh,intermediate fresh
+carrot6_2025-10-14,rotten,rotten
+carrot6_2025-10-15,rotten,rotten
+carrot6_2025-10-16,rotten,rotten
+carrot7_2025-10-08,fresh,fresh
+carrot7_2025-10-09,fresh,intermediate fresh
+carrot7_2025-10-10,intermediate fresh,unripe
+carrot7_2025-10-11,intermediate fresh,unripe
+carrot7_2025-10-12,intermediate fresh,ripe
+carrot7_2025-10-13,intermediate fresh,rotten
+carrot7_2025-10-14,rotten,rotten
+carrot7_2025-10-15,rotten,rotten
+carrot7_2025-10-16,rotten,rotten
+carrot8_2025-10-08,fresh,fresh
+carrot8_2025-10-09,fresh,intermediate fresh
+carrot8_2025-10-10,intermediate fresh,intermediate fresh
+carrot8_2025-10-11,intermediate fresh,intermediate fresh
+carrot8_2025-10-12,intermediate fresh,rotten
+carrot8_2025-10-13,intermediate fresh,rotten
+carrot8_2025-10-14,rotten,rotten
+carrot8_2025-10-15,rotten,rotten
+carrot8_2025-10-16,rotten,rotten
+carrot9_2025-10-08,fresh,fresh
+carrot9_2025-10-09,fresh,intermediate fresh
+carrot9_2025-10-10,intermediate fresh,intermediate fresh
+carrot9_2025-10-11,intermediate fresh,intermediate fresh
+carrot9_2025-10-12,intermediate fresh,intermediate fresh
+carrot9_2025-10-13,intermediate fresh,rotten
+carrot9_2025-10-14,rotten,rotten
+carrot9_2025-10-15,rotten,rotten
+carrot9_2025-10-16,rotten,rotten
+cucumber1_2025-11-08,fresh,intermediate fresh
+cucumber1_2025-11-09,fresh,intermediate fresh
+cucumber1_2025-11-10,fresh,intermediate fresh
+cucumber1_2025-11-11,intermediate fresh,intermediate fresh
+cucumber1_2025-11-12,intermediate fresh,fresh
+cucumber1_2025-11-13,intermediate fresh,fresh
+cucumber1_2025-11-15,rotten,intermediate fresh
+cucumber2_2025-11-08,fresh,intermediate fresh
+cucumber2_2025-11-09,fresh,intermediate fresh
+cucumber2_2025-11-10,fresh,intermediate fresh
+cucumber2_2025-11-11,intermediate fresh,intermediate fresh
+cucumber2_2025-11-12,intermediate fresh,fresh
+cucumber2_2025-11-13,intermediate fresh,intermediate fresh
+cucumber3_2025-11-08,fresh,intermediate fresh
+cucumber3_2025-11-09,fresh,fresh
+cucumber3_2025-11-10,fresh,intermediate fresh
+cucumber3_2025-11-11,intermediate fresh,intermediate fresh
+cucumber3_2025-11-12,intermediate fresh,intermediate fresh
+cucumber3_2025-11-13,intermediate fresh,intermediate fresh
+cucumber3_2025-11-15,rotten,intermediate fresh
+mango1_2025-10-13,unripe,ripe
+mango1_2025-10-14,unripe,ripe
+mango1_2025-10-15,unripe,intermediate fresh
+mango1_2025-10-16,unripe,ripe
+mango1_2025-10-17,unripe,ripe
+mango1_2025-10-18,unripe,ripe
+mango1_2025-10-19,ripe,ripe
+mango1_2025-10-20,ripe,ripe
+mango1_2025-10-21,ripe,ripe
+mango1_2025-10-22,rotten,ripe
+mango10_2025-10-13,unripe,intermediate fresh
+mango10_2025-10-14,unripe,unripe
+mango10_2025-10-15,unripe,intermediate fresh
+mango10_2025-10-16,unripe,unripe
+mango10_2025-10-18,unripe,intermediate fresh
+mango10_2025-10-19,ripe,fresh
+mango10_2025-10-20,ripe,fresh
+mango10_2025-10-21,ripe,intermediate fresh
+mango10_2025-10-22,rotten,fresh
+mango10_2025-10-23,rotten,intermediate fresh
+mango10_2025-10-24,rotten,intermediate fresh
+mango2_2025-10-13,unripe,fresh
+mango2_2025-10-14,unripe,intermediate fresh
+mango2_2025-10-15,unripe,intermediate fresh
+mango2_2025-10-16,unripe,intermediate fresh
+mango2_2025-10-17,unripe,intermediate fresh
+mango2_2025-10-18,unripe,fresh
+mango2_2025-10-19,ripe,intermediate fresh
+mango2_2025-10-20,ripe,intermediate fresh
+mango2_2025-10-21,ripe,intermediate fresh
+mango2_2025-10-22,rotten,ripe
+mango2_2025-10-23,rotten,unripe
+mango2_2025-10-24,rotten,rotten
+mango3_2025-10-13,unripe,fresh
+mango3_2025-10-14,unripe,unripe
+mango3_2025-10-15,unripe,unripe
+mango3_2025-10-16,unripe,unripe
+mango3_2025-10-18,unripe,intermediate fresh
+mango3_2025-10-19,ripe,ripe
+mango3_2025-10-20,ripe,ripe
+mango3_2025-10-21,ripe,ripe
+mango3_2025-10-22,rotten,rotten
+mango3_2025-10-23,rotten,rotten
+mango4_2025-10-13,unripe,fresh
+mango4_2025-10-14,unripe,unripe
+mango4_2025-10-15,unripe,unripe
+mango4_2025-10-16,unripe,unripe
+mango4_2025-10-18,unripe,intermediate fresh
+mango4_2025-10-19,ripe,fresh
+mango4_2025-10-20,ripe,intermediate fresh
+mango4_2025-10-21,ripe,rotten
+mango4_2025-10-22,rotten,rotten
+mango5_2025-10-13,unripe,unripe
+mango5_2025-10-14,unripe,unripe
+mango5_2025-10-15,unripe,intermediate fresh
+mango5_2025-10-16,unripe,intermediate fresh
+mango5_2025-10-18,unripe,intermediate fresh
+mango5_2025-10-19,ripe,intermediate fresh
+mango5_2025-10-20,ripe,intermediate fresh
+mango5_2025-10-21,ripe,intermediate fresh
+mango5_2025-10-22,rotten,unripe
+mango5_2025-10-23,rotten,intermediate fresh
+mango6_2025-10-13,unripe,fresh
+mango6_2025-10-14,unripe,intermediate fresh
+mango6_2025-10-15,unripe,fresh
+mango6_2025-10-16,unripe,fresh
+mango6_2025-10-18,unripe,intermediate fresh
+mango6_2025-10-19,ripe,intermediate fresh
+mango6_2025-10-20,ripe,unripe
+mango6_2025-10-21,ripe,rotten
+mango6_2025-10-22,rotten,rotten
+mango7_2025-10-13,unripe,unripe
+mango7_2025-10-14,unripe,unripe
+mango7_2025-10-15,unripe,unripe
+mango7_2025-10-16,unripe,fresh
+mango7_2025-10-18,unripe,intermediate fresh
+mango7_2025-10-19,ripe,fresh
+mango7_2025-10-20,ripe,intermediate fresh
+mango7_2025-10-21,ripe,rotten
+mango7_2025-10-22,rotten,rotten
+mango7_2025-10-23,rotten,rotten
+mango7_2025-10-24,rotten,rotten
+mango8_2025-10-13,unripe,intermediate fresh
+mango8_2025-10-14,unripe,fresh
+mango8_2025-10-15,unripe,intermediate fresh
+mango8_2025-10-16,unripe,fresh
+mango8_2025-10-18,unripe,intermediate fresh
+mango8_2025-10-19,ripe,intermediate fresh
+mango8_2025-10-20,ripe,intermediate fresh
+mango8_2025-10-21,ripe,intermediate fresh
+mango8_2025-10-22,rotten,intermediate fresh
+mango8_2025-10-23,rotten,intermediate fresh
+mango8_2025-10-24,rotten,rotten
+mango9_2025-10-13,unripe,unripe
+mango9_2025-10-14,unripe,fresh
+mango9_2025-10-15,unripe,unripe
+mango9_2025-10-16,unripe,ripe
+mango9_2025-10-18,unripe,ripe
+orange1_2025-10-09,ripe,ripe
+orange1_2025-10-10,ripe,ripe
+orange1_2025-10-12,ripe,ripe
+orange1_2025-10-16,ripe,ripe
+orange1_2025-10-20,ripe,ripe
+orange1_2025-11-03,rotten,intermediate fresh
+orange10_2025-10-07,ripe,ripe
+orange10_2025-10-08,ripe,ripe
+orange10_2025-10-09,ripe,ripe
+orange10_2025-10-10,ripe,ripe
+orange10_2025-10-11,ripe,ripe
+orange10_2025-10-12,ripe,ripe
+orange10_2025-10-13,ripe,ripe
+orange10_2025-10-14,ripe,ripe
+orange10_2025-10-15,ripe,ripe
+orange10_2025-10-16,ripe,ripe
+orange10_2025-10-17,ripe,ripe
+orange10_2025-10-19,ripe,ripe
+orange10_2025-10-20,ripe,ripe
+orange10_2025-10-21,ripe,ripe
+orange10_2025-10-22,ripe,ripe
+orange10_2025-10-23,ripe,ripe
+orange10_2025-10-24,ripe,ripe
+orange10_2025-10-25,ripe,ripe
+orange10_2025-10-26,ripe,ripe
+orange10_2025-10-27,ripe,ripe
+orange10_2025-10-30,ripe,ripe
+orange10_2025-11-01,rotten,ripe
+orange10_2025-11-03,rotten,intermediate fresh
+orange2_2025-10-07,ripe,ripe
+orange2_2025-10-08,ripe,ripe
+orange2_2025-10-11,ripe,ripe
+orange2_2025-10-13,ripe,ripe
+orange2_2025-10-14,ripe,ripe
+orange2_2025-10-15,ripe,ripe
+orange2_2025-10-17,ripe,ripe
+orange2_2025-10-19,ripe,ripe
+orange2_2025-10-21,ripe,ripe
+orange2_2025-10-22,ripe,ripe
+orange2_2025-10-23,ripe,ripe
+orange2_2025-10-24,ripe,ripe
+orange2_2025-10-25,ripe,ripe
+orange2_2025-10-26,ripe,ripe
+orange2_2025-10-27,ripe,ripe
+orange2_2025-10-28,ripe,ripe
+orange2_2025-10-29,ripe,ripe
+orange2_2025-10-30,ripe,ripe
+orange2_2025-11-01,rotten,ripe
+orange3_2025-10-07,ripe,ripe
+orange3_2025-10-08,ripe,ripe
+orange3_2025-10-09,ripe,ripe
+orange3_2025-10-10,ripe,ripe
+orange3_2025-10-11,ripe,ripe
+orange3_2025-10-12,ripe,ripe
+orange3_2025-10-13,ripe,ripe
+orange3_2025-10-14,ripe,ripe
+orange3_2025-10-15,ripe,ripe
+orange3_2025-10-16,ripe,ripe
+orange3_2025-10-17,ripe,ripe
+orange3_2025-10-19,ripe,ripe
+orange3_2025-10-20,ripe,ripe
+orange3_2025-10-21,ripe,ripe
+orange3_2025-10-22,ripe,ripe
+orange3_2025-10-23,ripe,ripe
+orange3_2025-10-24,ripe,ripe
+orange3_2025-10-25,ripe,ripe
+orange3_2025-10-26,ripe,ripe
+orange3_2025-10-27,ripe,ripe
+orange4_2025-10-07,ripe,ripe
+orange4_2025-10-08,ripe,ripe
+orange4_2025-10-09,ripe,ripe
+orange4_2025-10-10,ripe,ripe
+orange4_2025-10-11,ripe,ripe
+orange4_2025-10-12,ripe,ripe
+orange4_2025-10-13,ripe,ripe
+orange4_2025-10-14,ripe,ripe
+orange4_2025-10-16,ripe,ripe
+orange4_2025-10-17,ripe,ripe
+orange4_2025-10-19,ripe,ripe
+orange4_2025-10-20,ripe,ripe
+orange4_2025-10-21,ripe,ripe
+orange4_2025-10-22,ripe,ripe
+orange4_2025-10-23,ripe,ripe
+orange4_2025-10-24,ripe,ripe
+orange4_2025-10-25,ripe,ripe
+orange4_2025-10-26,ripe,ripe
+orange4_2025-10-27,ripe,ripe
+orange4_2025-10-28,ripe,ripe
+orange4_2025-10-29,ripe,ripe
+orange4_2025-10-30,ripe,ripe
+orange4_2025-11-01,rotten,ripe
+orange4_2025-11-03,rotten,intermediate fresh
+orange5_2025-10-07,ripe,ripe
+orange5_2025-10-08,ripe,ripe
+orange5_2025-10-09,ripe,ripe
+orange5_2025-10-10,ripe,ripe
+orange5_2025-10-11,ripe,ripe
+orange5_2025-10-12,ripe,ripe
+orange5_2025-10-13,ripe,ripe
+orange5_2025-10-14,ripe,ripe
+orange5_2025-10-15,ripe,ripe
+orange5_2025-10-16,ripe,ripe
+orange5_2025-10-17,ripe,ripe
+orange5_2025-10-19,ripe,ripe
+orange5_2025-10-20,ripe,ripe
+orange5_2025-10-21,ripe,ripe
+orange5_2025-10-22,ripe,ripe
+orange5_2025-10-23,ripe,ripe
+orange5_2025-10-24,ripe,ripe
+orange5_2025-10-25,ripe,ripe
+orange5_2025-10-26,ripe,ripe
+orange5_2025-10-27,ripe,ripe
+orange5_2025-10-28,ripe,ripe
+orange5_2025-10-30,ripe,intermediate fresh
+orange5_2025-11-01,rotten,fresh
+orange5_2025-11-03,rotten,intermediate fresh
+orange6_2025-10-07,ripe,ripe
+orange6_2025-10-08,ripe,ripe
+orange6_2025-10-09,ripe,ripe
+orange6_2025-10-10,ripe,ripe
+orange6_2025-10-11,ripe,ripe
+orange6_2025-10-12,ripe,ripe
+orange6_2025-10-13,ripe,ripe
+orange6_2025-10-14,ripe,ripe
+orange6_2025-10-15,ripe,ripe
+orange6_2025-10-16,ripe,ripe
+orange6_2025-10-17,ripe,ripe
+orange6_2025-10-19,ripe,ripe
+orange6_2025-10-20,ripe,ripe
+orange6_2025-10-21,ripe,ripe
+orange6_2025-10-22,ripe,ripe
+orange6_2025-10-23,ripe,ripe
+orange6_2025-10-24,ripe,ripe
+orange6_2025-10-25,ripe,ripe
+orange6_2025-10-26,ripe,ripe
+orange6_2025-10-28,ripe,ripe
+orange6_2025-10-30,ripe,ripe
+orange6_2025-11-01,rotten,ripe
+orange6_2025-11-03,rotten,fresh
+orange7_2025-10-07,ripe,ripe
+orange7_2025-10-08,ripe,ripe
+orange7_2025-10-09,ripe,ripe
+orange7_2025-10-10,ripe,ripe
+orange7_2025-10-11,ripe,ripe
+orange7_2025-10-12,ripe,ripe
+orange7_2025-10-13,ripe,ripe
+orange7_2025-10-14,ripe,ripe
+orange7_2025-10-15,ripe,ripe
+orange7_2025-10-16,ripe,ripe
+orange7_2025-10-17,ripe,ripe
+orange7_2025-10-19,ripe,ripe
+orange7_2025-10-20,ripe,ripe
+orange7_2025-10-21,ripe,ripe
+orange7_2025-10-22,ripe,ripe
+orange7_2025-10-23,ripe,ripe
+orange7_2025-10-24,ripe,ripe
+orange7_2025-10-25,ripe,ripe
+orange7_2025-10-26,ripe,ripe
+orange7_2025-10-27,ripe,ripe
+orange7_2025-10-28,ripe,rotten
+orange7_2025-10-30,ripe,ripe
+orange7_2025-11-03,rotten,rotten
+orange8_2025-10-07,ripe,ripe
+orange8_2025-10-08,ripe,ripe
+orange8_2025-10-09,ripe,ripe
+orange8_2025-10-10,ripe,ripe
+orange8_2025-10-11,ripe,ripe
+orange8_2025-10-12,ripe,ripe
+orange8_2025-10-13,ripe,rotten
+orange8_2025-10-14,ripe,ripe
+orange8_2025-10-15,ripe,ripe
+orange8_2025-10-16,ripe,ripe
+orange8_2025-10-17,ripe,ripe
+orange8_2025-10-19,ripe,ripe
+orange8_2025-10-20,ripe,ripe
+orange8_2025-10-21,ripe,ripe
+orange8_2025-10-22,ripe,ripe
+orange8_2025-10-23,ripe,ripe
+orange8_2025-10-24,ripe,ripe
+orange8_2025-10-25,ripe,rotten
+orange8_2025-10-26,ripe,rotten
+orange8_2025-10-27,ripe,rotten
+orange8_2025-11-04,rotten,rotten
+orange9_2025-10-07,ripe,ripe
+orange9_2025-10-08,ripe,ripe
+orange9_2025-10-09,ripe,ripe
+orange9_2025-10-10,ripe,ripe
+orange9_2025-10-11,ripe,ripe
+orange9_2025-10-12,ripe,ripe
+orange9_2025-10-13,ripe,ripe
+orange9_2025-10-14,ripe,ripe
+orange9_2025-10-15,ripe,ripe
+orange9_2025-10-16,ripe,ripe
+orange9_2025-10-17,ripe,ripe
+orange9_2025-10-19,ripe,ripe
+orange9_2025-10-20,ripe,ripe
+orange9_2025-10-21,ripe,ripe
+orange9_2025-10-22,ripe,ripe
+orange9_2025-10-23,ripe,ripe
+orange9_2025-10-24,ripe,ripe
+orange9_2025-10-25,ripe,ripe
+orange9_2025-10-26,ripe,ripe
+orange9_2025-10-27,ripe,ripe
+orange9_2025-10-28,ripe,ripe
+orange9_2025-10-30,ripe,ripe
+orange9_2025-11-01,rotten,rotten
+orange9_2025-11-03,rotten,rotten
+potato1_2025-10-18,fresh,ripe
+potato1_2025-10-19,fresh,ripe
+potato1_2025-10-20,fresh,ripe
+potato1_2025-10-21,fresh,fresh
+potato1_2025-10-22,fresh,ripe
+potato1_2025-10-23,fresh,intermediate fresh
+potato1_2025-10-24,fresh,ripe
+potato1_2025-10-25,fresh,ripe
+potato1_2025-10-26,fresh,fresh
+potato1_2025-10-27,fresh,intermediate fresh
+potato1_2025-10-28,intermediate fresh,ripe
+potato1_2025-10-29,intermediate fresh,ripe
+potato1_2025-10-30,intermediate fresh,fresh
+potato1_2025-11-01,intermediate fresh,fresh
+potato1_2025-11-02,intermediate fresh,fresh
+potato1_2025-11-03,intermediate fresh,unripe
+potato1_2025-11-04,intermediate fresh,fresh
+potato1_2025-11-05,intermediate fresh,fresh
+potato1_2025-11-06,intermediate fresh,intermediate fresh
+potato1_2025-11-07,intermediate fresh,intermediate fresh
+potato1_2025-11-08,intermediate fresh,intermediate fresh
+potato1_2025-11-09,intermediate fresh,intermediate fresh
+potato1_2025-11-10,intermediate fresh,fresh
+potato1_2025-11-11,intermediate fresh,unripe
+potato1_2025-11-12,intermediate fresh,fresh
+potato1_2025-11-13,rotten,intermediate fresh
+potato1_2025-11-15,rotten,intermediate fresh
+potato2_2025-10-18,fresh,fresh
+potato2_2025-10-19,fresh,ripe
+potato2_2025-10-20,fresh,ripe
+potato2_2025-10-21,fresh,fresh
+potato2_2025-10-22,fresh,ripe
+potato2_2025-10-23,fresh,ripe
+potato2_2025-10-24,fresh,ripe
+potato2_2025-10-25,fresh,ripe
+potato2_2025-10-26,fresh,fresh
+potato2_2025-10-27,fresh,fresh
+potato2_2025-10-28,intermediate fresh,fresh
+potato2_2025-10-29,intermediate fresh,ripe
+potato2_2025-10-30,intermediate fresh,fresh
+potato2_2025-11-01,intermediate fresh,unripe
+potato2_2025-11-02,intermediate fresh,fresh
+potato2_2025-11-13,rotten,intermediate fresh
+potato2_2025-11-15,rotten,rotten
+strawberry1_2025-10-01,rotten,intermediate fresh
+strawberry10_2025-09-30,ripe,fresh
+strawberry10_2025-10-01,rotten,unripe
+strawberry2_2025-09-30,ripe,ripe
+strawberry2_2025-10-01,rotten,intermediate fresh
+strawberry3_2025-09-30,ripe,ripe
+strawberry3_2025-10-01,rotten,intermediate fresh
+strawberry4_2025-09-30,ripe,ripe
+strawberry4_2025-10-01,rotten,fresh
+strawberry5_2025-09-30,ripe,ripe
+strawberry5_2025-10-01,rotten,unripe
+strawberry6_2025-09-30,ripe,intermediate fresh
+strawberry6_2025-10-01,rotten,intermediate fresh
+strawberry7_2025-09-30,ripe,fresh
+strawberry7_2025-10-01,rotten,fresh
+strawberry8_2025-09-30,ripe,fresh
+strawberry8_2025-10-01,rotten,intermediate fresh
+strawberry9_2025-09-30,ripe,fresh
+strawberry9_2025-10-01,rotten,intermediate fresh
+tomato1_2025-10-18,fresh,ripe
+tomato1_2025-10-19,fresh,fresh
+tomato1_2025-10-20,fresh,ripe
+tomato1_2025-10-21,fresh,intermediate fresh
+tomato1_2025-10-22,intermediate fresh,ripe
+tomato1_2025-10-23,intermediate fresh,ripe
+tomato1_2025-10-24,intermediate fresh,intermediate fresh
+tomato1_2025-10-25,intermediate fresh,ripe
+tomato1_2025-10-26,intermediate fresh,intermediate fresh
+tomato1_2025-10-27,intermediate fresh,fresh
+tomato1_2025-10-28,intermediate fresh,ripe
+tomato1_2025-10-29,intermediate fresh,ripe
+tomato1_2025-10-30,intermediate fresh,intermediate fresh
+tomato1_2025-10-31,intermediate fresh,intermediate fresh
+tomato1_2025-11-01,rotten,intermediate fresh
+tomato1_2025-11-02,rotten,intermediate fresh
+tomato1_2025-11-03,rotten,fresh
+tomato1_2025-11-04,rotten,intermediate fresh
+tomato2_2025-10-18,fresh,intermediate fresh
+tomato2_2025-10-19,fresh,fresh
+tomato2_2025-10-20,fresh,ripe
+tomato2_2025-10-21,fresh,ripe
+tomato2_2025-10-22,intermediate fresh,fresh
+tomato2_2025-10-23,intermediate fresh,ripe
+tomato2_2025-10-24,intermediate fresh,fresh
+tomato2_2025-10-25,intermediate fresh,unripe
+tomato2_2025-10-26,intermediate fresh,unripe
+tomato2_2025-10-27,intermediate fresh,unripe
+tomato2_2025-10-28,intermediate fresh,ripe
+tomato2_2025-10-29,intermediate fresh,ripe
+tomato2_2025-10-30,intermediate fresh,intermediate fresh
+tomato2_2025-11-01,rotten,intermediate fresh
+tomato2_2025-11-02,rotten,intermediate fresh

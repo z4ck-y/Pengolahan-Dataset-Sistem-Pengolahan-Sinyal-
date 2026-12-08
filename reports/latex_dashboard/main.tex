@@ -1,0 +1,830 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,indonesian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\definecolor{ink}{HTML}{101725}
+\definecolor{navy}{HTML}{16243D}
+\definecolor{accent}{HTML}{D95F7A}
+\definecolor{teal}{HTML}{12A594}
+\definecolor{amber}{HTML}{E0A458}
+\definecolor{muted}{HTML}{667085}
+\definecolor{paper}{HTML}{F6F7FB}
+\definecolor{line}{HTML}{D9DEE8}
+
+\newcommand{\authorname}{Nama Mahasiswa}
+\newcommand{\authornrp}{NRP 0000000000}
+\newcommand{\coursename}{Sistem Pengolahan Sinyal}
+\newcommand{\reportdate}{Desember 2026}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.45em,itemsep=0.22em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=0.22em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.16}
+
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}
+  {\thesection}{0.75em}{}
+  [\vspace{-0.15em}{\color{accent}\rule{\linewidth}{1.1pt}}]
+\titleformat{\subsection}
+  {\large\bfseries\color{navy}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{navy}}
+  {\thesubsubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.0em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.35em}{0.45em}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.35em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Dashboard ENose SPS}
+\fancyhead[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{accent}\hrule height \headrulewidth}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{muted}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=ink},
+  justification=justified,
+  singlelinecheck=false,
+  skip=6pt
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{paper},
+  frame=single,
+  rulecolor=\color{line},
+  numbers=left,
+  numberstyle=\tiny\color{muted},
+  numbersep=8pt,
+  keywordstyle=\color{navy}\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{teal},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  tabsize=2,
+  xleftmargin=1.4em,
+  framexleftmargin=1.0em
+}
+
+\hypersetup{
+  pdftitle={Pengembangan Dashboard Streamlit untuk Pengolahan Sinyal Electronic Nose},
+  pdfauthor={\authorname},
+  pdfsubject={Laporan teknis dashboard ENose SPS},
+  pdfkeywords={electronic nose, Streamlit, pengolahan sinyal, read-only replay, PCA, FFT}
+}
+
+\begin{document}
+
+% ============================================================
+% HALAMAN JUDUL
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ink] (current page.north west) rectangle ([yshift=-8.1cm]current page.north east);
+  \fill[accent] ([yshift=-8.10cm]current page.north west) rectangle ([yshift=-8.24cm]current page.north east);
+  \node[anchor=north west,text=white,align=left]
+    at ([xshift=2.55cm,yshift=-1.55cm]current page.north west) {
+      \small\bfseries INSTITUT TEKNOLOGI SEPULUH NOPEMBER\\
+      \small DEPARTEMEN TEKNIK INSTRUMENTASI
+    };
+  \node[anchor=north west,text=accent,align=left]
+    at ([xshift=2.55cm,yshift=-3.10cm]current page.north west) {
+      \small\bfseries LAPORAN TEKNIS
+    };
+  \node[anchor=north west,text=white,align=left,text width=15.2cm]
+    at ([xshift=2.55cm,yshift=-3.75cm]current page.north west) {
+      \fontsize{24}{29}\selectfont\bfseries
+      Pengembangan Dashboard Streamlit\\[0.18em]
+      untuk Pengolahan Sinyal\\[0.18em]
+      Electronic Nose
+    };
+  \node[anchor=north west,text=white,align=left,text width=15.2cm]
+    at ([xshift=2.55cm,yshift=-7.10cm]current page.north west) {
+      \normalsize Replay read-only pipeline delapan dataset P1--P8
+    };
+\end{tikzpicture}
+
+\vspace*{8.9cm}
+
+\begin{center}
+  {\large\bfseries\color{ink} Laporan Teknis Pengembangan Antarmuka}\\[0.35em]
+  {\large\bfseries\color{ink} dan Verifikasi Dashboard}\\[1.8em]
+
+  {\normalsize\color{muted} Disusun oleh}\\[0.45em]
+  {\large\bfseries \authorname}\\[0.25em]
+  {\normalsize \authornrp}\\[2.2em]
+
+  {\normalsize\color{muted} Mata kuliah}\\[0.35em]
+  {\large \coursename}\\[2.0em]
+
+  {\normalsize\color{muted} Berdasarkan hasil pengolahan offline}\\[0.35em]
+  {\normalsize ENose Signal Processing Project}\\[2.4em]
+
+  {\large\bfseries\color{ink} Surabaya, \reportdate}
+\end{center}
+
+\vfill
+\begin{center}
+  \small\color{muted}
+  Dokumen ini disusun dari artefak hasil pengolahan yang tersimpan.\\
+  Tidak ada perhitungan ulang DSP, data dummy, atau penggantian data asli.
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% ============================================================
+% ABSTRAK
+% ============================================================
+\section*{Abstrak}
+\addcontentsline{toc}{section}{Abstrak}
+
+Pengolahan sinyal \textit{electronic nose} menghasilkan banyak artefak numerik: berkas mentah, matriks waktu hasil pembersihan, keluaran filter, spektrum, matriks fitur, koordinat PCA, metrik model, serta prediksi \textit{out-of-fold}. Artefak yang tersebar dalam banyak berkas NPZ dan CSV sulit diperiksa secara konsisten, terutama ketika satuan sumbu, strategi validasi, dan batasan ilmiah tiap dataset berbeda. Laporan ini mendokumentasikan pengembangan \textit{Signal Lab}, sebuah dashboard Streamlit yang berfungsi sebagai lapisan \textit{replay read-only} atas pipeline yang telah selesai dijalankan. Dashboard mencakup sebelas halaman untuk delapan dataset P1--P8, menampilkan 5.048 rekaman, 870.408 baris, 14.817 keluaran NPZ nyata, 29 matriks fitur CSV, 125 gambar, dan 41 baris metrik model. Fitur interaktif mencakup pemilihan rekaman, pemilihan kanal, zoom dan hover grafik, tab klasifikasi--regresi--keterbatasan, serta ekspor spektrum CSV/PNG, tabel puncak frekuensi, tabel fitur, dan metrik model. Verifikasi yang tercatat mencakup 17/17 uji numerik DSP, 17/17 benchmark Python, 5/5 benchmark Rust, 88 kombinasi uji render AppTest, dan status ketersediaan raw 884/884 sumber. Laporan ini juga mencatat batasan penting: skor model bersifat eksploratif sesuai strategi validasi masing-masing, satuan frekuensi tidak diasumsikan Hz, dan integrasi penuh Rust ke pipeline belum dikerjakan.
+
+\vspace{0.6em}
+\noindent\textbf{Kata kunci:} electronic nose, Streamlit, replay read-only, pengolahan sinyal, FFT, PCA, dashboard ilmiah.
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+% 1. PENDAHULUAN
+% ============================================================
+\section{Pendahuluan}
+
+\subsection{Latar belakang}
+Sistem \textit{electronic nose} (e-nose) merekam respons multisaluran dari susunan sensor gas. Setiap rekaman dapat mencakup puluhan kanal, durasi yang berbeda, kondisi paparan yang berbeda, dan kualitas sinyal yang tidak seragam. Pipeline pengolahan kemudian mengubah rekaman mentah menjadi beberapa tahap artefak: data bersih, data terpraproses, hasil kombinasi dan konvolusi, keluaran filter, spektrum, fitur, PCA, serta metrik klasifikasi atau regresi. Ketika seluruh tahap disimpan sebagai berkas NPZ dan CSV, pertanyaan yang muncul bukan lagi ``apakah pipeline berjalan?'', melainkan ``apakah hasilnya dapat diperiksa, ditelusuri, dan dikomunikasikan tanpa mengubahnya?''.
+
+Pemeriksaan manual terhadap ratusan berkas tidak praktis. Membuka NPZ satu per satu, mencocokkan nama rekaman dengan manifest, lalu memeriksa satuan sumbu dan strategi validasi membutuhkan waktu serta mudah menimbulkan salah tafsir. Di sisi lain, menjalankan ulang pengolahan dari dalam dashboard akan mencampur peran antarmuka dengan peran komputasi dan berisiko mengubah hasil yang sudah menjadi acuan. Karena itu diperlukan antarmuka yang hanya membaca artefak, menampilkan konteks metodologis, dan menyediakan ekspor tanpa menulis kembali ke direktori hasil.
+
+\textit{Signal Lab} dikembangkan untuk kebutuhan tersebut. Dashboard ini bukan notebook eksplorasi dan bukan pengganti laporan ilmiah. Ia adalah lapisan presentasi dan audit yang menjaga kontrak data: berkas mentah tetap mentah, hasil pengolahan tetap hasil pengolahan, dan dashboard tidak menghitung ulang DSP. Dengan pendekatan ini, pengguna dapat membandingkan tahap, memeriksa spektrum, melihat confusion matrix, dan mengunduh tabel untuk analisis lanjutan dengan asumsi yang eksplisit.
+
+\subsection{Tujuan}
+Laporan ini memiliki empat tujuan:
+\begin{enumerate}
+  \item mendokumentasikan arsitektur dan kontrak data dashboard \textit{Signal Lab};
+  \item menjelaskan fitur sebelas halaman, interaksi, dan mekanisme ekspor;
+  \item merekam bukti verifikasi numerik, benchmark, integritas raw, dan pengujian render;
+  \item mencatat batasan ilmiah serta kendala operasional yang memengaruhi interpretasi hasil.
+\end{enumerate}
+
+\subsection{Ruang lingkup dan batasan}
+Ruang lingkup laporan adalah dashboard dan pipeline yang sudah tersimpan untuk delapan dataset: Beef cuts (P1), Pork adulteration (P2), Mixed explosives (P3), Polymer/IDA (P4), Staircase (P5), Calibration chemicals (P6), NH3/H2 (P7), dan Fruit/MOS--NIR (P8). Laporan tidak mengembangkan algoritma DSP baru, tidak melakukan penyetelan model baru, tidak mengubah label, dan tidak mengklaim validasi lintas perangkat. Seluruh angka inventaris, kualitas, model, dan benchmark diambil dari artefak yang tersimpan per 8 Desember 2026.
+
+Laporan juga tidak menggantikan modul ajar. Dua modul menjadi acuan metodologis: \textit{Sistem Pengolahan Sinyal: Kombinasi sinyal, konvolusi, dan DFT} serta \textit{Pengolahan Sinyal Electronic Nose: Konvolusi, DFT, dan Filter Digital Lanjut dengan Python, Rust, dan Qt}. Kutipan metode dipakai untuk menjelaskan istilah, bukan untuk mengklaim bahwa seluruh rubrik modul telah selesai.
+
+\subsection{Asas replay ketat}
+Tabel~\ref{tab:asas} merangkum asas yang mengikat seluruh pengembangan dashboard.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Asas replay ketat dan konsekuensinya pada dashboard.}
+\label{tab:asas}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+\toprule
+\textbf{Asas} & \textbf{Konsekuensi implementasi} \\
+\midrule
+Artefak tersimpan adalah sumber kebenaran & Dashboard membaca NPZ, CSV, dan metrik yang sudah ada; tidak menjalankan ulang FFT, filter, PCA, atau pelatihan model. \\
+Raw tidak boleh diubah & Data mentah hanya dibaca. Ekstraksi ZIP dilakukan di luar dashboard dan tidak menimpa berkas hasil. \\
+Tidak ada data dummy & Halaman yang tidak memiliki keluaran menampilkan status \textit{not applicable} atau pesan kosong, bukan sinyal sintetis. \\
+Satuan mengikuti metadata & Frekuensi tidak diasumsikan Hz. Label sumbu dapat berupa cycles/menit, cycles/indeks, atau cycles/V. \\
+Strategi validasi harus terlihat & Setiap skor model ditampilkan bersama kolom validasi agar tidak ditafsirkan sebagai performa generalisasi final. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+% 2. DATASET DAN PIPELINE
+% ============================================================
+\section{Dataset dan Pipeline Pengolahan}
+
+\subsection{Delapan paket dataset}
+Tabel~\ref{tab:inventaris} merangkum inventaris aktual. Total 5.048 rekaman atau segmen, 870.408 baris, dan 11--56 kanal per rekaman. Jumlah rekaman Fruit merupakan jumlah segmen teknis, bukan jumlah objek independen.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Inventaris aktual delapan dataset.}
+\label{tab:inventaris}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Paket} & \textbf{Dataset} & \textbf{Rekaman} & \textbf{Baris} & \textbf{Kanal} & \textbf{Filter} \\
+\midrule
+P1 & Beef cuts & 12 & 26.640 & 11 & 12 \\
+P2 & Pork adulteration & 420 & 32.400 & 10 & 420 \\
+P3 & Mixed explosives & 420 & 126.000 & 7 & 420 \\
+P4 & Polymer/IDA & 1 & 3.800 & 56 & 1 \\
+P5 & Staircase & 99 & 1.485 & 30 & 99 \\
+P6 & Calibration chemicals & 419 & 609.374 & 46 & 118 \\
+P7 & NH3/H2 & 35 & 52.535 & 10 & 35 \\
+P8 & Fruit/MOS--NIR & 3.642 & 18.174 & 1--6 & 0 \\
+\midrule
+ & \textbf{Total} & \textbf{5.048} & \textbf{870.408} &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beberapa karakteristik data perlu dibaca bersama tabel:
+\begin{itemize}
+  \item \textbf{Pork.} Sebanyak 300 berkas berisi 60 baris dan 120 berkas berisi 120 baris. Karena itu sumbu indeks dipakai untuk semua rekaman agar komparasi konsisten; nilai 2 detik hanya nominal untuk rekaman 60 baris.
+  \item \textbf{NH3/H2.} Sumbu yang dipakai adalah indeks tersimpan. Unit konsentrasi tidak dinyatakan dalam dokumentasi asli sehingga RMSE tidak boleh dilabeli ppm secara pasti.
+  \item \textbf{Staircase.} Sumbu frekuensi berasal dari tegangan heater 2,6--5,4 V sehingga satuannya cycles/V, bukan Hz.
+  \item \textbf{Calibration.} Terdapat 419 berkas, sedangkan modul menyebut 418. Sebanyak 46 kolom sesuai potongan kode asli; nama kanal bersifat posisional karena identitas individual belum terkonfirmasi.
+  \item \textbf{Mixed Explosives.} Data sudah diaugmentasi dan tidak menyediakan parent ID, sehingga tidak ada angka klasifikasi independen.
+  \item \textbf{Polymer.} Hanya satu \textit{run} panjang; label uap per siklus tidak tersedia pada workbook sehingga analisis bersifat deskriptif.
+  \item \textbf{Fruit.} Dua CSV tanpa label lengkap; satu memakai kolom \textit{level}. Tidak ada FFT temporal langsung dan tidak dibuat label baru.
+\end{itemize}
+
+\subsection{Tahapan pipeline dan artefaknya}
+Pipeline mempertahankan pemisahan tahap. Tabel~\ref{tab:tahap} memetakan artefak ke halaman dashboard dan catatan metodologis utamanya.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pemetaan tahap pipeline, artefak, dan halaman dashboard.}
+\label{tab:tahap}
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}p{4.3cm}p{3.2cm}X@{}}
+\toprule
+\textbf{Tahap} & \textbf{Artefak utama} & \textbf{Halaman} & \textbf{Catatan} \\
+\midrule
+Raw & Berkas asli, manifest, inventaris & Data Mentah (Raw) & Diperiksa CRC dan keberadaannya; tidak ditimpa. \\
+Cleaning & NPZ/CSV cleaned, audit kualitas & Pembersihan Sinyal & Sentinel dimasking; spike dan nilai berulang hanya kandidat, tidak dihapus otomatis. \\
+Preprocessing & NPZ preprocessed, kombinasi & Praproses Sinyal & Anchor median, z-score, dan respons relatif untuk perbandingan deskriptif. \\
+Konvolusi & NPZ convolved, statistik & Praproses Sinyal & Shift-and-add, full/same/valid, FFT zero-padded, kernel MA dan SG. \\
+Filtering & NPZ filtered, perbandingan filter & Penyaringan Sinyal & LPF FIR orde 6 dan Butterworth orde 4; kausal versus zero phase. \\
+Frekuensi & NPZ frequency, Welch, STFT & Analisis Frekuensi & Satuan dari metadata; Parseval disimpan. \\
+Fitur & 29 matriks CSV & Ekstraksi Fitur & Statistik waktu, spektral, AUC, slope, dan fitur khusus dataset. \\
+PCA & Koordinat, loadings, scree & Analisis Komponen Utama (PCA) & Deskriptif in-sample; silhouette bukan prediksi. \\
+Model & Metrik, prediksi, confusion & Model dan Evaluasi & Imputasi dan standardisasi dipasang di dalam fold. \\
+Benchmark & CSV Python dan Rust & Benchmark Python vs Rust & Angka hanya berlaku untuk sinyal uji dan lingkungan pengukuran. \\
+Validasi & CSV uji numerik & Validasi dan Integritas & 17 pemeriksaan Python dan status integritas raw. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Gambar~\ref{fig:beef-signal} memperlihatkan contoh nyata dari rantai raw--cleaned--filter untuk satu kanal Beef. Kurva cleaned hampir menutupi raw karena pembersihan tidak mengganti data yang dianggap valid; kurva filter memperhalus fluktuasi lokal. Perbedaan antar-kurva adalah hasil pemrosesan, bukan galat terhadap sinyal benar yang tidak diketahui.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{images/beef_raw_clean_filtered.png}
+\caption{Contoh sinyal Beef 1.Inside-Outside pada kanal MQ135: raw, cleaned, dan primary filter. Sumbu waktu dalam menit.}
+\label{fig:beef-signal}
+\end{figure}
+
+\subsection{Kontrak data dan angka kunci}
+Dashboard bergantung pada manifest dan direktori hasil. Angka pada Tabel~\ref{tab:kontrak} menjadi dasar navigasi dan status integritas.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Artefak yang menjadi kontrak data dashboard.}
+\label{tab:kontrak}
+\begin{tabularx}{\textwidth}{@{}p{5.0cm}r X@{}}
+\toprule
+\textbf{Artefak} & \textbf{Jumlah} & \textbf{Fungsi} \\
+\midrule
+Dataset & 8 & Navigasi P1--P8 pada sidebar. \\
+Rekaman/segmen & 5.048 & Populasi pemilihan rekaman per halaman. \\
+Baris data & 870.408 & Ukuran sinyal yang ditampilkan secara ringkas. \\
+Keluaran NPZ nyata & 14.817 & Objek yang dibaca oleh halaman tahap dan analitik. \\
+Baris manifest & 26.646 & Indeks tahap, status, parameter, dan unit. \\
+Matriks fitur CSV & 29 & Sumber halaman Ekstraksi Fitur dan model. \\
+Gambar hasil pengolahan & 125 & Artefak visual yang dapat dirujuk. \\
+Baris metrik model & 41 & Ringkasan klasifikasi dan regresi. \\
+Sumber raw & 884 & Diperiksa ketersediaannya; 1.335 berkas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dashboard tidak menyalin data ke basis data baru. Setiap halaman menerima nama dataset dari sidebar, kemudian mengambil baris manifest dan berkas yang relevan. Pola ini menjaga agar dashboard tetap tipis di atas artefak dan tidak menjadi sumber kebenaran kedua.
+
+\subsection{Audit kualitas dan interpretasinya}
+Audit kualitas tidak dimaksudkan untuk menyatakan data bersih atau kotor secara mutlak. Beberapa temuan penting:
+\begin{itemize}
+  \item Calibration memiliki 107.421 nilai $\leq -1000$, tetapi hanya 92.781 nilai sentinel tepat $-5000$ pada 8 berkas yang dimasking. Nilai lain dipertahankan agar respons negatif yang mungkin valid tidak terhapus.
+  \item Angka \textit{repeated} dan \textit{duplicate\_value\_rows} adalah kandidat pola amplitudo berulang, bukan bukti rekaman duplikat.
+  \item Kandidat spike memakai median lokal dan $6\times$ MAD; kandidat ini bukan bukti kesalahan sensor dan tidak dihapus otomatis.
+  \item Interpolasi hanya dilakukan pada celah maksimal dua sampel dengan tetangga valid dan waktu monoton.
+  \item Tidak adanya NaN atau Inf tidak berarti sinyal bebas noise. Data dapat bebas nilai hilang tetapi tetap mengandung Saturasi, drift, atau pola berulang.
+\end{itemize}
+
+% ============================================================
+% 3. ARSITEKTUR DASHBOARD
+% ============================================================
+\section{Arsitektur Dashboard}
+
+\subsection{Teknologi dan ketergantungan}
+Dashboard dijalankan dengan Python 3.13 dan pustaka pada Tabel~\ref{tab:stack}. Versi aktual dicatat dari lingkungan proyek, bukan dari asumsi.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Tumpukan teknologi dashboard.}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{2.7cm}X@{}}
+\toprule
+\textbf{Komponen} & \textbf{Versi} & \textbf{Peran} \\
+\midrule
+Python & 3.13.12 & Runtime dashboard dan pengolahan. \\
+Streamlit & 1.68.0 & Navigasi, widget, caching, unduhan, layout. \\
+Plotly & 7.2.0 & Grafik interaktif, hover, zoom, ekspor PNG dari toolbar. \\
+pandas & 2.3.3 & Pembacaan CSV, tabel, agregasi, dan ekspor. \\
+NumPy & 2.5.5 & Operasi array dan pembacaan NPZ. \\
+SciPy & 1.18.1 & Dukungan numerik dan deteksi puncak pada halaman frekuensi. \\
+scikit-learn & 1.9.1 & Artefak metrik dan model yang sudah tersimpan. \\
+Matplotlib & 3.8+ & Pembuatan PNG spektrum dan STFT di sisi server. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Matplotlib dipakai untuk ekspor PNG karena dapat merender \texttt{Figure} ke buffer melalui \texttt{FigureCanvasAgg}. Pendekatan ini tidak memerlukan Kaleido atau browser tambahan dan menjaga ekspor tetap sinkron dengan data yang sedang dipilih.
+
+\subsection{Struktur direktori}
+Struktur ringkas proyek yang relevan bagi dashboard adalah sebagai berikut.
+
+\begin{lstlisting}[caption={Struktur direktori ringkas proyek.},label={lst:tree}]
+ENose_SPS/
+|-- dashboard.py
+|-- dashboard_app/
+|   |-- app.py          # navigasi dan guard halaman
+|   |-- config.py       # urutan dataset, label, palet
+|   |-- data.py         # manifest, cache, pembacaan NPZ/CSV
+|   |-- ui.py           # CSS, hero, kartu, tabel, unduhan
+|   `-- views/          # 11 halaman render
+|-- data/
+|   |-- raw/            # berkas asli (read-only)
+|   |-- cleaned/ ... frequency/
+|   `-- features/
+|-- results/
+|   |-- classification/ regression/ pca/
+|   |-- benchmark/ validation/
+|   `-- model_metrics.csv
+|-- figures/
+|-- reports/
+`-- src/python/ src/rust/
+\end{lstlisting}
+
+\subsection{Alur baca dan batas tulis}
+Gambar~\ref{fig:arsitektur} menunjukkan alur dashboard. Semua panah menuju pengguna; tidak ada panah yang menulis kembali ke direktori artefak. Lapisan \code{dashboard_app/data.py} membaca manifest dan berkas, lalu menyimpan hasil parsing di cache memori. Lapisan \code{views/} merender halaman, dan \code{ui.py} menyediakan komponen visual serta unduhan.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.25cm and 1.05cm,
+  box/.style={draw=line,rounded corners=5pt,fill=white,align=center,inner sep=7pt,text width=3.0cm,minimum height=1.15cm,font=\small},
+  data/.style={box,fill=paper,draw=navy!40},
+  view/.style={box,fill=white,draw=accent!55},
+  user/.style={box,fill=ink,text=white,draw=ink},
+  flow/.style={-{Latex[length=2.4mm]},thick,draw=navy!70},
+  back/.style={-{Latex[length=2.4mm]},thick,dashed,draw=muted}
+]
+  \node[data] (art) {Artefak tersimpan\\\footnotesize NPZ, CSV, manifest,\\\footnotesize metrik, gambar};
+  \node[data,right=of art] (layer) {Lapisan data\\\footnotesize baca manifest,\\\footnotesize cache, integritas};
+  \node[view,right=of layer] (views) {Sebelas halaman\\\footnotesize eksplorasi, analitik,\\\footnotesize validasi};
+  \node[view,right=of views] (ui) {Lapisan tampilan\\\footnotesize hero, kartu, tabel,\\\footnotesize Plotly, unduhan};
+  \node[user,below=1.4cm of ui] (user) {Pengguna\\\footnotesize browser};
+  \node[draw=line,dashed,rounded corners=5pt,fit=(art)(layer)(views)(ui),inner sep=10pt,label={[font=\scriptsize\color{muted}]above:batas read-only}] (boundary) {};
+
+  \draw[flow] (art) -- (layer);
+  \draw[flow] (layer) -- (views);
+  \draw[flow] (views) -- (ui);
+  \draw[flow] (ui) -- (user);
+  \draw[back] (user.west) -| ++(-2.2,-0.95) -| (views.south)
+    node[midway,below,font=\scriptsize\color{muted},align=center] {navigasi dan filter};
+\end{tikzpicture}
+\caption{Alur replay read-only dashboard. Tidak ada jalur penulisan dari halaman ke artefak hasil.}
+\label{fig:arsitektur}
+\end{figure}
+
+\subsection{Navigasi sebelas halaman}
+Navigasi memakai \code{st.navigation} dengan tiga kelompok: Eksplorasi, Analitik, dan Validasi. Judul halaman menggunakan huruf kapital pada kata utama dan mempertahankan istilah teknis seperti Raw, PCA, Python, dan Rust. Tabel~\ref{tab:halaman} merangkum isi tiap halaman.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sebelas halaman dashboard, URL, dan isi utamanya.}
+\label{tab:halaman}
+\begin{tabularx}{\textwidth}{@{}p{4.5cm}p{1.9cm}X@{}}
+\toprule
+\textbf{Judul halaman} & \textbf{URL} & \textbf{Isi utama} \\
+\midrule
+Ringkasan dan Kesehatan Data & \code{ikhtisar} & KPI dataset, keluaran NPZ, manifest, status integritas, ketersediaan per tahap. \\
+Data Mentah (Raw) & \code{raw} & Sumber raw, status ketersediaan, metadata berkas, instruksi pemulihan. \\
+Pembersihan Sinyal & \code{cleaning} & Perbandingan raw--cleaned, audit missing, saturasi, kandidat spike. \\
+Praproses Sinyal & \code{preprocessing} & Anchor, z-score, respons relatif, kombinasi pasangan, statistik. \\
+Penyaringan Sinyal & \code{filtering} & Respons filter, perbandingan kausal dan zero phase, selisih terhadap cleaned. \\
+Analisis Frekuensi & \code{frekuensi} & FFT, jendela, Welch, periodogram, STFT, Parseval, ekspor, puncak. \\
+Ekstraksi Fitur & \code{fitur} & Matriks fitur, distribusi, box per label, korelasi, unduhan CSV. \\
+Analisis Komponen Utama (PCA) & \code{pca} & Skor 2D/3D, loadings, scree, explained variance, silhouette. \\
+Model dan Evaluasi & \code{model} & Metrik, confusion matrix, prediksi out-of-fold, residual, unduhan. \\
+Benchmark Python vs Rust & \code{benchmark} & Waktu, galat, status PASS, dan speedup pada sinyal uji. \\
+Validasi dan Integritas & \code{validasi} & Uji numerik, integritas raw, kesiapan keluaran, batasan replay. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pemilihan dataset dan cache}
+Sidebar menampilkan dataset dalam urutan paket P1--P8, bukan alfabet. Pemilihan dataset disimpan pada query parameter \code{?dataset=}; tautan seperti \code{?dataset=beef} dapat dibuka langsung. Halaman menerima dataset yang sama sehingga perpindahan halaman tidak mengubah konteks. Tombol \textit{Muat ulang cache data} membersihkan cache Streamlit dan memuat ulang manifest tanpa mengubah berkas di disk.
+
+Setiap renderer dibungkus oleh \textit{guard}. Jika satu halaman gagal membaca artefak tertentu, dashboard menampilkan pesan kesalahan dan \textit{traceback} pada halaman tersebut, bukan menghentikan seluruh aplikasi. Pola ini penting karena tidak semua dataset memiliki semua tahap; misalnya Fruit tidak memiliki FFT temporal langsung dan Calibration hanya memiliki filter untuk 118 dari 419 rekaman.
+
+% ============================================================
+% 4. FITUR DAN ANTARMUKA
+% ============================================================
+\section{Fitur dan Antarmuka}
+
+\subsection{Desain visual}
+Antarmuka memakai tema gelap dengan palet aksen yang konsisten: biru \texttt{\#4F6BED}, teal \texttt{\#12A594}, amber \texttt{\#E0A458}, dan coral \texttt{\#D95F7A}. Setiap halaman memiliki \textit{hero} berisi \textit{kicker}, judul, deskripsi singkat, dan lencana konteks (paket, jenis analisis, dan status). Kartu KPI menampilkan angka kunci sebelum grafik, sehingga pengguna dapat menilai cakupan data tanpa menggulir.
+
+Tabel dan grafik menggunakan latar transparan agar menyatu dengan tema. Plotly dipakai untuk grafik yang membutuhkan hover, zoom, pan, dan ekspor PNG dari toolbar. Untuk tabel besar, dashboard menampilkan cuplikan dan menyediakan unduhan penuh agar browser tidak kelebihan beban.
+
+\subsection{Interaktivitas}
+Interaksi utama yang tersedia:
+\begin{itemize}
+  \item pemilihan dataset P1--P8 dan pemilihan rekaman dengan label yang menyertakan jumlah baris serta jumlah kanal;
+  \item pemilihan kanal spektrum hingga enam kanal agar grafik tetap terbaca;
+  \item penggeser jumlah puncak 1--10, penanda puncak, dan skala logaritmik;
+  \item pemilihan metode spektrum: FFT power, jendela amplitudo, Welch PSD, periodogram, dan STFT;
+  \item tab Klasifikasi, Regresi, dan Keterbatasan pada halaman model;
+  \item pemilihan eksperimen dengan label tahap, domain fitur, dan model;
+  \item filter kelas, tampilan outlier, histogram, dan heatmap korelasi pada halaman fitur;
+  \item ekspor PNG dari toolbar Plotly serta unduhan CSV/PNG dari tombol khusus.
+\end{itemize}
+
+\subsection{Ekspor data dan gambar}
+Fitur ekspor ditambahkan tanpa mengubah data sumber. Halaman Analisis Frekuensi menyediakan:
+\begin{enumerate}
+  \item unduhan spektrum metode aktif dalam CSV;
+  \item unduhan spektrum metode aktif dalam PNG yang dirender server-side;
+  \item tabel puncak lokal dengan kolom sumber, peringkat, frekuensi, dan nilai;
+  \item unduhan tabel puncak dalam CSV;
+  \item untuk STFT, unduhan CSV long-form berisi waktu, frekuensi, dan magnitudo, serta PNG heatmap.
+\end{enumerate}
+
+Halaman Ekstraksi Fitur menyediakan unduhan seluruh matriks fitur yang sedang dipilih. Halaman Model dan Evaluasi menyediakan unduhan metrik klasifikasi, metrik regresi, metrik per kelas yang dihitung dari confusion matrix, serta prediksi out-of-fold. Semua unduhan memakai data yang sedang tampil; tidak ada kolom yang diisi ulang atau diinterpolasi oleh dashboard.
+
+Gambar~\ref{fig:beef-spectrum} menunjukkan spektrum tersimpan yang menjadi salah satu sumber ekspor. Amplitudo dipengaruhi jendela yang dipakai; karena itu dashboard menampilkan pilihan jendela dan tidak menyimpulkan satu jendela sebagai yang terbaik tanpa konteks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{images/beef_spectrum_windows.png}
+\caption{Amplitudo DFT Beef dengan empat jendela. Sumbu frekuensi mengikuti metadata, yaitu cycles/menit.}
+\label{fig:beef-spectrum}
+\end{figure}
+
+\subsection{Tangkapan layar}
+Gambar~\ref{fig:dash-overview} sampai Gambar~\ref{fig:dash-model} memperlihatkan tampilan aktual dashboard. Gambar~\ref{fig:dash-frequency} menampilkan kontrol metode dan kanal, sedangkan Gambar~\ref{fig:dash-exports} memperlihatkan bagian ekspor dan tabel puncak. Tangkapan layar diambil dari aplikasi yang berjalan dengan dataset Beef cuts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{images/dashboard_overview.png}
+\caption{Halaman Ringkasan dan Kesehatan Data. KPI menunjukkan 8 dataset, 5.048 rekaman, 14.817 keluaran NPZ, 26.646 baris manifest, 29 matriks fitur, 125 gambar, dan 41 baris metrik. Status raw lengkap 884/884 sumber.}
+\label{fig:dash-overview}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{images/dashboard_frequency.png}
+\caption{Halaman Analisis Frekuensi. Metode, jumlah puncak, kanal, skala logaritmik, dan penanda puncak dapat diubah tanpa memuat ulang pengolahan.}
+\label{fig:dash-frequency}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{images/dashboard_frequency_exports.png}
+\caption{Bagian ekspor dan tabel puncak pada halaman Analisis Frekuensi. Tombol CSV/PNG mengikuti kanal dan metode yang sedang aktif; tabel puncak dapat diunduh terpisah.}
+\label{fig:dash-exports}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{images/dashboard_models_metrics.png}
+\caption{Halaman Model dan Evaluasi. Ringkasan metrik klasifikasi, tombol unduh CSV, pemilihan eksperimen, dan confusion matrix ditampilkan dari hasil tersimpan.}
+\label{fig:dash-model}
+\end{figure}
+
+% ============================================================
+% 5. VERIFIKASI DAN PENGUJIAN
+% ============================================================
+\section{Verifikasi dan Pengujian}
+
+\subsection{Uji numerik DSP}
+Sebanyak 17 pemeriksaan numerik Python dijalankan dan seluruhnya PASS. Cakupan pengujian meliputi konvolusi langsung, shift-and-add, konvolusi FFT, mode \textit{same} dan \textit{valid}, DFT, IDFT, radix-2 FFT, Goertzel, Parseval, Savitzky--Golay, turunan Savitzky--Golay, persamaan beda, serta FIR lowpass, highpass, bandpass, dan bandstop. Galat absolut maksimum yang tercatat adalah $1{,}838\times 10^{-13}$ dengan toleransi $10^{-9}$.
+
+Uji ini memverifikasi kecocokan implementasi terhadap referensi numerik pada sinyal uji. Uji ini tidak membuktikan bahwa filter yang dipilih optimal untuk setiap dataset, dan tidak menggantikan validasi eksperimental terhadap sinyal fisik.
+
+\subsection{Benchmark Python dan Rust}
+Benchmark Python berisi 17 baris dan seluruhnya PASS. Benchmark Rust berisi 5 operasi dan seluruhnya PASS. Tabel~\ref{tab:rust} menampilkan hasil pada sinyal uji sebagaimana tersimpan.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Benchmark Python vs Rust pada sinyal uji. Angka speedup hanya berlaku pada lingkungan pengukuran ini.}
+\label{tab:rust}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Operasi} & \textbf{Python (s)} & \textbf{Rust (s)} & \textbf{Speedup} & \textbf{Status} \\
+\midrule
+conv & 0,0001021 & 0,0000458 & 2,23$\times$ & PASS \\
+dft & 0,0101521 & 0,0054736 & 1,85$\times$ & PASS \\
+fft & 0,0426971 & 0,0014131 & 30,22$\times$ & PASS \\
+goertzel & 0,0013936 & 0,0000119 & 117,11$\times$ & PASS \\
+filter & 0,0071902 & 0,0000689 & 104,36$\times$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Angka pada Tabel~\ref{tab:rust} tidak boleh digeneralisasi menjadi klaim bahwa seluruh pipeline Rust lebih cepat. Ukuran sinyal, overhead pemanggilan, dan lingkungan pengukuran memengaruhi hasil. Integrasi Rust ke pipeline produksi juga belum dikerjakan; benchmark saat ini berfungsi sebagai bukti implementasi dan titik awal optimasi.
+
+\subsection{Uji render dashboard}
+Pengujian AppTest dilakukan untuk delapan dataset dan sebelas halaman, menghasilkan 88 kombinasi. Seluruh kombinasi berhasil dirender tanpa exception. Pengujian ini memeriksa keberadaan elemen dan kemampuan halaman menangani dataset yang tidak memiliki tahap tertentu. Pengujian AppTest tidak menilai estetika, keterbacaan, atau pengalaman pengguna secara visual; aspek tersebut diperiksa melalui tangkapan layar dan inspeksi manual.
+
+\subsection{Integritas data mentah}
+Pemeriksaan raw menemukan 884 dari 884 sumber tersedia, dengan total 1.335 berkas. Audit CRC tidak menemukan perbedaan pada 1.335 berkas. Dashboard menampilkan status ketersediaan raw dan jumlah keluaran manifest yang ditemukan di disk. Status ini berbeda dari validasi numerik: ketersediaan berkas tidak menjamin kebenaran isi, dan CRC historis tidak menggantikan pengujian ulang pipeline.
+
+\subsection{Uji ekspor spektrum}
+Ekspor diuji pada delapan dataset dan lima metode spektrum, sehingga mencakup 40 kombinasi. Setiap metode menampilkan tiga tombol unduhan: spektrum CSV, spektrum PNG, dan tabel puncak CSV. Tidak ada kegagalan render pada matriks tersebut. Berkas PNG yang diuji memiliki tanda tangan \texttt{\textbackslash x89PNG} yang valid. Tabel puncak memuat kolom sumber, peringkat, frekuensi, dan nilai. Uji ini memverifikasi integritas UI dan ekspor, bukan kebenaran fisik spektrum.
+
+\subsection{Batasan verifikasi}
+Verifikasi yang belum dilakukan:
+\begin{itemize}
+  \item pengulangan seluruh pipeline dari awal dengan pembandingan hash matriks;
+  \item validasi lintas platform dan lintas versi pustaka;
+  \item pengujian regresi visual otomatis untuk setiap halaman;
+  \item validasi eksternal terhadap spesimen, batch, atau perangkat baru;
+  \item pengukuran beban memori dan waktu respons pada seluruh dataset secara sistematis.
+\end{itemize}
+
+% ============================================================
+% 6. HASIL DAN PEMBAHASAN
+% ============================================================
+\section{Hasil dan Pembahasan}
+
+\subsection{Ringkasan metrik model}
+Dashboard menampilkan 41 baris metrik. Tabel~\ref{tab:metrik} memilih baris yang paling informatif untuk delapan dataset. Angka diambil langsung dari \code{results/model_metrics.csv}; tidak ada pembulatan ulang yang mengubah peringkat.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ringkasan metrik klasifikasi dan regresi yang dipilih.}
+\label{tab:metrik}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm}p{2.3cm}p{1.6cm}p{2.4cm}r X@{}}
+\toprule
+\textbf{Dataset} & \textbf{Tahap} & \textbf{Model} & \textbf{Metrik} & \textbf{Skor} & \textbf{Validasi} \\
+\midrule
+Beef & Jendela 30 menit & LDA & Akurasi / F1 & 0,786 / 0,6545 & LeaveOneGroupOut \\
+Beef & Jendela 30 menit & KNN & Akurasi / F1 & 0,6914 / 0,5779 & LeaveOneGroupOut \\
+Pork & Filtered & LDA & Akurasi / F1 & 0,9357 / 0,9329 & StratifiedKFold \\
+Pork & Filtered & KNN & Akurasi / F1 & 0,9119 / 0,9117 & StratifiedKFold \\
+Pork & Filtered, Fourier & LDA & Akurasi / F1 & 0,6286 / 0,6164 & StratifiedKFold \\
+Staircase & Filtered & LDA & Akurasi / F1 & 1,0000 / 1,0000 & StratifiedKFold \\
+Calibration & Filtered & LDA & Akurasi / F1 & 0,1981 / 0,1976 & LeaveOneGroupOut \\
+Fruit & Fusi, time & KNN & Akurasi / F1 & 0,7099 / 0,6030 & GroupKFold \\
+NH3/H2 & Filtered, target 0 & Ridge & $R^2$ / RMSE & 0,9942 / 7,6183 & LeaveOneGroupOut \\
+NH3/H2 & Filtered, target 1 & Ridge & $R^2$ / RMSE & 0,9979 / 4,6398 & LeaveOneGroupOut \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Metrik pada Tabel~\ref{tab:metrik} harus dibaca bersama strategi validasinya:
+\begin{itemize}
+  \item \textbf{Beef.} LDA lebih tinggi dari KNN pada akurasi dan F1 makro. Validasi \textit{leave-one-cut-out} menguji generalisasi ke potongan daging yang tidak dipakai saat pelatihan, sehingga lebih ketat daripada CV acak per jendela.
+  \item \textbf{Pork.} Skor time-domain tinggi, tetapi validasi hanya StratifiedKFold per rekaman. Tanpa ID spesimen atau batch, kemungkinan korelasi antarulangan belum dapat dieliminasi. Skor ini eksploratif.
+  \item \textbf{Pork Fourier.} Fitur Fourier memberi skor lebih rendah daripada fitur waktu pada konfigurasi yang tersimpan. Ini bukan bukti bahwa Fourier selalu inferior; hasil bergantung pada fitur, jumlah sampel, dan pemilihan eksperimen.
+  \item \textbf{Staircase.} Skor 1,0000 pada LDA tidak boleh dibaca sebagai generalisasi sempurna. Validasi masih per rekaman dan belum ada validasi independen.
+  \item \textbf{Calibration.} Akurasi 0,1981 menunjukkan tantangan generalisasi lintas batch. Model baseline belum memakai koreksi drift gas acuan.
+  \item \textbf{Fruit.} GroupKFold berdasarkan objek memberi skor moderat. Fusi tanggal bukan sinkronisasi eksak, dan sebagian label hilang.
+  \item \textbf{NH3/H2.} $R^2$ tinggi pada 35 kondisi dengan leave-one-condition-out. Unit konsentrasi tidak diketahui, sehingga RMSE tidak boleh disebut ppm. Jumlah kondisi yang kecil membatasi klaim lintas perangkat.
+\end{itemize}
+
+\subsection{Interpretasi hasil}
+Temuan utama bukan bahwa satu model ``terbaik'' untuk semua dataset, melainkan bahwa dashboard berhasil menampilkan metrik bersama konteks validasinya. Tanpa kolom validasi, skor Staircase 1,0000 atau NH3/H2 $R^2=0,9979$ mudah disalahartikan sebagai performa final. Sebaliknya, skor Calibration yang rendah tetap merupakan hasil yang valid: ia menunjukkan bahwa generalisasi lintas batch adalah masalah nyata, bukan kegagalan dashboard.
+
+Pemisahan tahap raw, cleaned, filtered, dan fitur juga membantu membaca efek pemrosesan. Dashboard tidak menyimpulkan bahwa filter tertentu lebih baik hanya karena kurva terlihat lebih halus. Perbandingan filter adalah selisih terhadap cleaned signal, bukan galat terhadap sinyal benar yang tidak diketahui. Prinsip ini penting agar visualisasi tidak berubah menjadi klaim kausal.
+
+Tabel~\ref{tab:status} merangkum status paket P1--P8 sebagaimana tercatat pada laporan teknis pipeline. Tabel ini memisahkan hasil yang sudah ada dari pekerjaan yang belum selesai, sehingga dashboard tidak dibaca sebagai klaim bahwa seluruh rubrik modul telah tuntas.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Status hasil dan keterbatasan paket P1--P8.}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}p{1.15cm}p{6.4cm}X@{}}
+\toprule
+\textbf{Paket} & \textbf{Hasil yang tersedia} & \textbf{Keterbatasan utama} \\
+\midrule
+P1 & Beef: MA vs SG, fitur waktu, LOGO cut, ridge TVC. & Selisih waktu transisi label TVC belum dihitung. \\
+P2 & Pork: analisis kuantisasi dasar, fitur waktu vs Fourier, CV. & Dither sintetis dan uji antar spesimen belum selesai. \\
+P3 & Mixed Explosives: audit, spektrum, filter, PCA deskriptif. & Parent data augmented tidak tersedia; tidak ada klaim deteksi independen. \\
+P4 & Polymer: SG derivative, cross-correlation, STFT, 47 segmen nominal. & Label per siklus tidak tersedia; validasi onset dan model belum selesai. \\
+P5 & Staircase: sumbu tegangan, slope, Fourier, klasifikasi. & Validasi independen belum tersedia. \\
+P6 & Calibration: mask sentinel, perbandingan filter, PCA/silhouette, leave-batch-out. & Koreksi drift referensi dan validasi pengurangan drift belum selesai. \\
+P7 & NH3/H2: kombinasi, indeks, ridge dua keluaran. & Uji robust sintetis dan ketidakpastian prediksi belum selesai. \\
+P8 & Fruit: segmentasi waktu, fusi fitur, GroupKFold. & Resampling tervalidasi belum dilakukan; sebagian label hilang. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kendala operasional dan mitigasi}
+Selama penyiapan data dan dashboard, beberapa kendala operasional muncul. Tabel~\ref{tab:kendala} mencatat penyebab dan statusnya.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Kendala operasional yang ditemukan dan status mitigasinya.}
+\label{tab:kendala}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{4.4cm}X@{}}
+\toprule
+\textbf{Kendala} & \textbf{Penyebab} & \textbf{Mitigasi dan status} \\
+\midrule
+Folder raw kosong & ZIP dataset belum diekstrak ke \code{data/raw/Datasets}. & Pengguna mengekstrak ZIP; dashboard kemudian membaca 884/884 sumber. Selesai. \\
+\code{0x80010135: Path too long} & Panjang path internal ZIP ditambah path tujuan melebihi 260 karakter. & Mengaktifkan \code{LongPathsEnabled=1} dan ekstraksi melalui Git Bash, bukan Explorer. Selesai. \\
+Jumlah berkas 1.334 vs 1.335 & Satu berkas XLSX ber-path sangat panjang tidak terlihat sebelum long path aktif. & Setelah restart, Python membaca 1.335 berkas. Selesai. \\
+Peringatan \code{use_container_width} & Log lama dari kode sebelum redesain; tidak ada kemunculan pada kode saat ini. & Verifikasi Streamlit 1.68.0 dan pencarian nol kemunculan; restart server. Selesai. \\
+Tangkapan layar kosong & Halaman belum selesai dirender saat screenshot diambil. & Menunggu teks halaman melalui CDP sebelum \code{Page.captureScreenshot}. Selesai. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Batasan ilmiah}
+Batasan yang paling memengaruhi interpretasi:
+\begin{enumerate}
+  \item \textbf{Validasi.} Beberapa dataset memakai CV per rekaman karena ID spesimen atau batch tidak tersedia. Skor harus disebut eksploratif.
+  \item \textbf{Augmentasi.} Mixed Explosives sudah diaugmentasi dan tidak memiliki parent ID; tidak ada klaim deteksi independen.
+  \item \textbf{Label.} Polymer tidak memiliki label per siklus; Fruit kehilangan sebagian label. Model untuk kedua dataset tidak dilaporkan sebagai prediksi final.
+  \item \textbf{Satuan.} Frekuensi mengikuti metadata. Tidak ada asumsi Hz bila periode sampling fisik belum terverifikasi.
+  \item \textbf{Reproduksibilitas.} Pipeline penuh belum dijalankan ulang dengan pembandingan hash; benchmark Rust belum terintegrasi ke pipeline.
+  \item \textbf{Visualisasi.} PCA dan silhouette bersifat deskriptif in-sample, bukan prediksi out-of-sample.
+\end{enumerate}
+
+\subsection{Saran pengembangan}
+Saran yang langsung dapat ditindaklanjuti:
+\begin{itemize}
+  \item menambahkan koreksi drift referensi pada Calibration dan menguji ulang leave-batch-out;
+  \item menyediakan ID spesimen atau batch untuk Pork dan Staircase agar validasi dapat ditingkatkan;
+  \item mengintegrasikan Rust ke pipeline dengan uji ekuivalensi numerik dan pengukuran beban kerja nyata;
+  \item menambahkan pengujian regresi visual dan pengujian beban untuk seluruh dataset;
+  \item menyimpan hash artefak dan versi pustaka pada manifest agar reproduksibilitas dapat diaudit;
+  \item menambahkan ekspor laporan ringkas per dataset dalam format PDF atau HTML.
+\end{itemize}
+
+% ============================================================
+% 7. KESIMPULAN
+% ============================================================
+\section{Kesimpulan}
+
+Dashboard \textit{Signal Lab} telah dikembangkan sebagai antarmuka replay read-only untuk pipeline e-nose delapan dataset. Dashboard menyediakan sebelas halaman yang mencakup raw, cleaning, preprocessing, filtering, frekuensi, fitur, PCA, model, benchmark, dan validasi. Sebanyak 5.048 rekaman, 870.408 baris, 14.817 keluaran NPZ, 29 matriks fitur, 125 gambar, dan 41 baris metrik dapat diperiksa tanpa menjalankan ulang pengolahan dan tanpa data dummy.
+
+Fitur interaktif dan ekspor memperkuat fungsi dashboard sebagai alat audit: pengguna dapat memilih rekaman dan kanal, mengubah metode spektrum, menandai puncak, mengunduh spektrum CSV/PNG, mengunduh tabel puncak, mengunduh matriks fitur, serta mengunduh metrik dan prediksi model. Verifikasi yang tercatat mencakup 17/17 uji numerik DSP, 17/17 benchmark Python, 5/5 benchmark Rust, 88 kombinasi uji render, dan status raw 884/884 sumber.
+
+Keterbatasan utama bukan pada tampilan, melainkan pada cakupan ilmiah dan validasi. Skor model tetap eksploratif sesuai strategi validasi masing-masing, beberapa dataset belum memiliki label atau parent ID yang memadai, satuan frekuensi tidak diasumsikan Hz, dan integrasi Rust ke pipeline belum selesai. Karena itu dashboard harus dibaca sebagai lapisan replay dan komunikasi hasil, bukan sebagai klaim bahwa seluruh target ilmiah P1--P8 telah tercapai.
+
+% ============================================================
+% REFERENSI
+% ============================================================
+\newpage
+\section*{Referensi}
+\addcontentsline{toc}{section}{Referensi}
+\begin{thebibliography}{99}
+
+\bibitem{radhy2026sps}
+A. Radhy, \textit{Sistem Pengolahan Sinyal: Kombinasi Sinyal, Konvolusi, dan DFT}. Surabaya: Teknik Instrumentasi ITS, 2026.
+
+\bibitem{radhy2026enose}
+A. Radhy, \textit{Pengolahan Sinyal Electronic Nose: Konvolusi, DFT, dan Filter Digital Lanjut dengan Python, Rust, dan Qt}. Surabaya: Teknik Instrumentasi ITS, November 2026.
+
+\bibitem{streamlit}
+Streamlit, ``Streamlit documentation.'' [Daring]. Tersedia: \url{https://docs.streamlit.io}. Diakses: 8 Desember 2026.
+
+\bibitem{plotly}
+Plotly Technologies Inc., ``Plotly Python open source graphing library.'' [Daring]. Tersedia: \url{https://plotly.com/python/}. Diakses: 8 Desember 2026.
+
+\bibitem{pandas}
+The pandas development team, ``pandas documentation.'' [Daring]. Tersedia: \url{https://pandas.pydata.org/docs/}. Diakses: 8 Desember 2026.
+
+\bibitem{numpy}
+NumPy Developers, ``NumPy documentation.'' [Daring]. Tersedia: \url{https://numpy.org/doc/}. Diakses: 8 Desember 2026.
+
+\bibitem{scipy}
+SciPy Developers, ``SciPy documentation.'' [Daring]. Tersedia: \url{https://scipy.org}. Diakses: 8 Desember 2026.
+
+\bibitem{sklearn}
+scikit-learn Developers, ``scikit-learn documentation.'' [Daring]. Tersedia: \url{https://scikit-learn.org}. Diakses: 8 Desember 2026.
+
+\bibitem{harris2020}
+C. R. Harris \textit{et al.}, ``Array programming with NumPy,'' \textit{Nature}, vol. 585, no. 7825, pp. 357--362, 2020.
+
+\bibitem{virtanen2020}
+P. Virtanen \textit{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \textit{Nature Methods}, vol. 17, pp. 261--272, 2020.
+
+\bibitem{pedregosa2011}
+F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+
+\bibitem{mckinney2010}
+W. McKinney, ``Data structures for statistical computing in Python,'' in \textit{Proceedings of the 9th Python in Science Conference}, 2010, pp. 56--61.
+
+\end{thebibliography}
+
+% ============================================================
+% LAMPIRAN
+% ============================================================
+\newpage
+\appendix
+\section{Menjalankan Dashboard}
+Dashboard dijalankan dari direktori proyek agar path manifest dan direktori hasil benar.
+
+\begin{lstlisting}[caption={Perintah menjalankan dashboard.},label={lst:run}]
+cd "C:/Users/ASUS/Downloads/Tugas Sistem Pengolahan Sinyal/ENose_SPS"
+.venv/Scripts/activate
+pip install -r requirements.txt
+streamlit run dashboard.py
+\end{lstlisting}
+
+Setelah server berjalan, buka alamat yang ditampilkan Streamlit, misalnya \code{http://localhost:8501}. Dataset dapat dipilih dari sidebar atau langsung melalui query parameter, misalnya \code{?dataset=beef}, \code{?dataset=calibration}, atau \code{?dataset=fruit}. Halaman Analisis Frekuensi dapat dibuka langsung melalui \code{/frekuensi?dataset=beef}.
+
+\section{Daftar Berkas Pendukung}
+Berkas yang menjadi kontrak dashboard:
+\begin{itemize}
+  \item \code{reports/processing_manifest.csv}: indeks tahap, status, parameter, dan unit.
+  \item \code{reports/inventory.csv}, \code{archive_inventory.csv}, \code{class_distribution.csv}: inventaris dan distribusi kelas.
+  \item \code{reports/quality_audit.csv}, \code{dataset_summary.csv}: audit kualitas per rekaman dan ringkasan dataset.
+  \item \code{results/model_metrics.csv}, \code{model_limitations.csv}: metrik dan catatan keterbatasan model.
+  \item \code{results/classification/}, \code{results/regression/}: confusion matrix, prediksi, dan residual.
+  \item \code{results/benchmark/python_benchmark.csv}, \code{python_rust.csv}: benchmark Python dan Rust.
+  \item \code{results/validation/python_tests.csv}: 17 uji numerik DSP.
+  \item \code{data/features/}: matriks fitur per dataset dan tahap.
+  \item \code{figures/}: 125 gambar hasil pengolahan.
+\end{itemize}
+
+\section{Checklist Penerimaan}
+\begin{table}[H]
+\centering
+\small
+\caption{Checklist penerimaan dashboard.}
+\begin{tabularx}{\textwidth}{@{}Xp{2.2cm}@{}}
+\toprule
+\textbf{Kriteria} & \textbf{Status} \\
+\midrule
+Delapan dataset dapat dipilih dan dibaca dari manifest. & Terpenuhi \\
+Sebelas halaman dapat dirender untuk seluruh dataset. & Terpenuhi (88 kombinasi) \\
+Raw tidak diubah dan ketersediaannya diperiksa. & Terpenuhi (884/884) \\
+Tidak ada perhitungan ulang DSP di dashboard. & Terpenuhi \\
+Satuan frekuensi mengikuti metadata. & Terpenuhi \\
+Spektrum dapat diekspor CSV/PNG dan tabel puncak dapat diunduh. & Terpenuhi \\
+Metrik, confusion matrix, prediksi, dan residual dapat diunduh. & Terpenuhi \\
+Uji numerik DSP dan benchmark Python/Rust tercatat. & Terpenuhi \\
+Validasi independen lintas spesimen/batch untuk semua dataset. & Belum \\
+Integrasi penuh pipeline Rust. & Belum \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

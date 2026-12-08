@@ -1,0 +1,6 @@
+actual,fresh,intermediate fresh,ripe,rotten,unripe
+fresh,30,20,14,3,8
+intermediate fresh,23,45,16,15,9
+ripe,26,12,385,15,9
+rotten,10,22,27,84,1
+unripe,7,6,5,0,63

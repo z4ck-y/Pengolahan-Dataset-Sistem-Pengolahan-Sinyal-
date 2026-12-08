@@ -1,0 +1,5 @@
+dataset,reason
+explosives,Augmented file has no parent IDs. Independent CV cannot be validated; no operational detection model reported.
+polymer,One long run; no per-cycle analyte/concentration labels in workbook. Nominal segmentation and descriptive features only.
+pork,Record-level stratified CV exploratory: independent meat specimen/batch IDs unavailable.
+staircase,Record-level stratified CV exploratory: independent specimen/batch IDs unavailable.

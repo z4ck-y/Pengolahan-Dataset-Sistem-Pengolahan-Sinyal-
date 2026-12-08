@@ -1,0 +1,9 @@
+dataset,records,rows,channels_min,channels_max,missing,inf,saturation,low_candidates,interpolated,invalid,repeated,duplicate_value_rows,spikes,regular,filter_applied
+beef,12,26640,11,11,0,0,0,0.0,0,0,77071,2,2152,12,12
+calibration,419,609374,46,46,0,0,92781,107421.0,0,92781,4177914,31,383598,118,118
+explosives,420,126000,7,7,0,0,0,0.0,0,0,389433,3307,82,420,420
+fruit,3642,18174,1,6,0,0,0,0.0,0,0,7857,9315,11,120,0
+nh3h2,35,52535,10,10,0,0,0,0.0,0,0,191621,34,4,35,35
+polymer,1,3800,56,56,0,0,0,0.0,0,0,784,0,5652,1,1
+pork,420,32400,10,10,0,0,0,0.0,0,0,194561,843,346,420,420
+staircase,99,1485,30,30,0,0,0,0.0,0,0,17,0,234,99,99
