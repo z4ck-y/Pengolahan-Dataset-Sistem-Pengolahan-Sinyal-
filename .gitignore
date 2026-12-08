@@ -24,3 +24,6 @@ data/
 # File sementara
 .DS_Store
 Thumbs.db
+
+!laporan/
+!laporan/*.zip
