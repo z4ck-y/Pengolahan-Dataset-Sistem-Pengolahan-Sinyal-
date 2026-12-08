@@ -6,7 +6,7 @@ Pipeline penelitian dan pembelajaran offline dengan dashboard Streamlit read-onl
 
 ```powershell
 cd "C:\lokasi\ENose_SPS"
-py -3.13 -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe process_all_datasets.py
 .\.venv\Scripts\python.exe -m pytest tests/test_dsp.py -q
